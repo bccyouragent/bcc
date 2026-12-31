@@ -13,7 +13,6 @@
   <img src="https://img.shields.io/badge/Claude%20Code-ready-131416?style=flat-square" alt="Claude Code" />
   <img src="https://img.shields.io/badge/Codex-ready-131416?style=flat-square" alt="Codex" />
   <img src="https://img.shields.io/badge/macOS-14%2B-131416?style=flat-square&logo=apple&logoColor=white" alt="macOS 14+" />
-  <img src="https://img.shields.io/badge/price-free-E5503A?style=flat-square" alt="Free" />
   <img src="https://img.shields.io/badge/runs-on%20your%20Mac-E5503A?style=flat-square" alt="Runs on your Mac" />
   <a href="https://github.com/bccyouragent/bcc/stargazers"><img src="https://img.shields.io/github/stars/bccyouragent/bcc?style=flat-square&logo=github&color=131416" alt="GitHub stars" /></a>
 </p>
@@ -38,19 +37,13 @@
 
 O bcc grava a sala, transcreve no seu Mac e entrega ao seu agente cada palavra. Sem resumo no meio.
 
-Um app de barra de menus para Mac que grava uma reunião, transcreve na sua máquina e separa os falantes, mais uma pequena skill de código aberto que ensina seu agente a ler o resultado. Como a cópia oculta (bcc) de um e-mail, seu agente recebe discretamente uma cópia do que foi dito.
+Um app da barra de menus do Mac que grava uma reunião, transcreve na sua máquina e separa os falantes, mais uma pequena skill de código aberto que faz o seu agente ler o resultado, perguntar o que não entendeu e salvar as suas respostas. Como a linha Cco (bcc) de um e-mail, seu agente recebe uma cópia da reunião.
 
 <div align="center">
 <img src="../../docs/assets/demo.gif" alt="bcc" width="100%" />
 </div>
 
 ## Início rápido
-
-### 1. Instalar
-
-Escolha o que for melhor para você.
-
-**1.1 Ou deixe seu agente configurar**
 
 Cole isto no Claude Code ou no Codex:
 
@@ -60,27 +53,40 @@ Install bcc for me: https://github.com/bccyouragent/bcc
 Read skills/bcc/references/install.md and follow the steps.
 ```
 
-**1.2 Baixe o app**
+<details>
+<summary>Baixe o app · Adicione a skill</summary>
 
-<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Instalar com seu agente" /></a>
+<br />
+
+<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="ou baixe o .dmg você mesmo" /></a>
 
 Ao abrir, a configuração pergunta três coisas: o microfone, o seu idioma e se deve avisar seus agentes. Termina com uma gravação de verdade, para você ver o ciclo completo uma vez.
-
-**1.3 Adicione a skill**
 
 ```bash
 npx skills add bccyouragent/bcc
 ```
 
-### 2. Um atalho para gravar
+</details>
 
-Pressione ⌃⌥R em qualquer app. Pressione de novo quando a reunião acabar. Use as teclas que quiser.
+## Você grava. Seu agente faz o resto.
 
-### 3. Seu agente já tem
+O bcc é um harness para o seu agente. Ele lê a reunião, pergunta o que não entendeu e guarda a sua resposta.
 
-Claude Code e Codex ficam sabendo da nova transcrição na mensagem seguinte. Nada para colar. Nada para digitar.
+1. **Você grava.** Um atalho, ⌃⌥R por padrão. O bcc transcreve cada palavra no seu Mac, em 100 idiomas, e separa as vozes.
+2. **Seu agente lê.** Um agente conectado fica sabendo da nova transcrição na próxima mensagem e a lê com o que já sabe do seu trabalho.
+3. **Ele pergunta o que não entendeu.** Quem é o Falante 2? “plane engine” é nome de produto? Ele pergunta uma vez, no fim da resposta.
+4. **O bcc guarda.** Sua resposta é salva como uma voz, uma nota sobre essa pessoa ou uma palavra do dicionário, em arquivos comuns no seu Mac.
+5. **A próxima reunião sai certa.** O bcc dá nome a essa voz e escreve essa palavra certo sozinho. As perguntas diminuem a cada vez.
 
-Ele lê a transcrição e diz o que foi decidido, o que está em aberto e quem faz o quê, com o horário de cada ponto.
+```mermaid
+flowchart LR
+    A["⌃⌥R<br/>gravar"] --> B["Whisper<br/>no seu Mac"]
+    B --> C["Falantes<br/>separados e nomeados"]
+    C --> D["transcript.md<br/>em ~/Meetings"]
+    D --> E["Uma linha<br/>na sua próxima mensagem"]
+    E --> F["O agente lê<br/>e responde"]
+    F -. "bcc name · bcc person · bcc word" .-> B
+```
 
 ## Destaques
 
@@ -92,7 +98,6 @@ Ele lê a transcrição e diz o que foi decidido, o que está em aberto e quem f
 | **Seu agente já tem** | Claude Code e Codex ficam sabendo da nova transcrição na mensagem seguinte. Nada para colar. Nada para digitar. |
 | **Dê nome a uma voz uma vez** | O bcc separa os falantes sozinho. Dê nome a um deles e ele reconhece essa voz em todas as reuniões seguintes. |
 | **Corrija uma palavra uma vez** | Nomes de produto, pessoas, gírias da equipe. Corrija uma e o bcc escreve certo dali em diante. Seu agente também pode ensinar. |
-| **Grátis** | Sem conta, sem assinatura, sem limite de gravações. A skill tem licença MIT. O app para Mac é um download gratuito à parte. Usar sozinho continua grátis. |
 
 ## O que seu agente recebe
 
@@ -129,36 +134,19 @@ A skill `/bcc` diz ao agente como ler: quem é quem, o que foi decidido, o que e
 
 ## Como funciona
 
-```mermaid
-flowchart LR
-    A["⌃⌥R<br/>gravar"] --> B["Whisper<br/>no seu Mac"]
-    B --> C["Falantes<br/>separados e nomeados"]
-    C --> D["transcript.md<br/>em ~/Meetings"]
-    D --> E["Uma linha<br/>na sua próxima mensagem"]
-    E --> F["O agente lê<br/>e responde"]
-    F -. "bcc name · bcc word" .-> B
-```
-
 “Conectar” no app adiciona um hook ao Claude Code (`~/.claude/settings.json`) ou ao Codex (`~/.codex/hooks.json`). Quando há uma transcrição nova, o hook adiciona o local do arquivo à sua próxima mensagem, e o agente lê o arquivo no seu Mac. Uma cópia do arquivo de ajustes anterior fica guardada ao lado, e “Desconectar” remove o hook. O Codex só executa um hook novo depois que você aprova no Codex.
 
 ## Melhora a cada reunião
 
-Diga ao bcc um nome ou uma palavra uma única vez. Ele guarda no seu Mac e acerta sozinho na reunião seguinte.
+Seu agente pergunta uma vez sobre uma voz ou uma palavra. O bcc guarda a sua resposta no seu Mac e acerta sozinho na próxima reunião.
+
+```sh
+bcc name latest 2 "Jihun"                    # a voice: recognized in every meeting after
+bcc person "Jihun" "backend lead, owns the migration"   # a note about a person: your agent reads it next time
+bcc word "plane engine -> Plain engine"       # a word: written right from then on
+```
 
 <img src="../../docs/assets/dictionary.png" alt="bcc Dictionary" width="100%" />
-
-## Feito para o seu agente, não para um painel.
-
-Ferramentas de reunião escrevem notas para as pessoas passarem o olho. O bcc entrega a fonte a quem faz o seu trabalho.
-
-| | bcc | Anotadores na nuvem<br><sub>bots que entram nas suas chamadas</sub> | Apps de resumo<br><sub>notas escritas por você</sub> | Memorandos de voz<br><sub>e você cola depois</sub> |
-|---|:---:|:---:|:---:|:---:|
-| Seu agente lê a transcrição completa | **Cada palavra** | Exportar e colar | Só resumo | Você mesmo cola |
-| O áudio não sai do seu Mac | **No aparelho** | Enviado | Enviado | No aparelho |
-| Funciona na sala, não só em chamadas | **Qualquer sala** | Só chamadas | Sim | Sim |
-| Falantes separados e com nome | **Automático** | Sim | Não | Não |
-| Sem bot na reunião | **Sem bot** | Um bot entra | Sem bot | Sem bot |
-| Grátis | **Grátis** | Assinatura | Assinatura | Grátis |
 
 ## Linha de comando
 
@@ -181,8 +169,12 @@ bcc title <id|latest> <title>   rename a recording
 bcc word "<term>"               teach a word bcc keeps getting wrong
 bcc word "<wrong> -> <right>"   fix a word every time it is misheard
 bcc words                       print the dictionary
-bcc people                      voices bcc recognizes
+bcc people                      voices bcc recognizes, and what is noted about people
+bcc person "<name>" "<note>"    note who someone is (role, team, how to tell them apart)
 bcc connect|disconnect claude|codex
+bcc notify                      which agent sessions hear about a new transcript
+bcc notify all                  every session (the default)
+bcc notify add|remove <folder>  only sessions opened in the folders you add
 ```
 
 ## Onde ficam as coisas
@@ -222,7 +214,7 @@ Sim, quando a chamada toca pelos alto-falantes. O bcc ouve a sala, então ouve o
 <details>
 <summary><b>Como ele melhora com o tempo?</b></summary>
 
-Dê nome a um falante uma vez e o bcc reconhece essa voz nas reuniões seguintes. Corrija uma vez uma palavra mal ouvida e ela fica corrigida dali em diante. Os dois ficam em arquivos simples no seu Mac, e seu agente pode acrescentar pela linha de comando.
+Seu agente pergunta sobre os falantes e as palavras que não entendeu. Responda uma vez: o bcc reconhece essa voz nas próximas reuniões e escreve essa palavra certo dali em diante. Tudo fica em arquivos comuns no seu Mac.
 </details>
 
 <details>

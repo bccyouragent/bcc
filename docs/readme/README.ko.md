@@ -13,7 +13,6 @@
   <img src="https://img.shields.io/badge/Claude%20Code-ready-131416?style=flat-square" alt="Claude Code" />
   <img src="https://img.shields.io/badge/Codex-ready-131416?style=flat-square" alt="Codex" />
   <img src="https://img.shields.io/badge/macOS-14%2B-131416?style=flat-square&logo=apple&logoColor=white" alt="macOS 14+" />
-  <img src="https://img.shields.io/badge/price-free-E5503A?style=flat-square" alt="Free" />
   <img src="https://img.shields.io/badge/runs-on%20your%20Mac-E5503A?style=flat-square" alt="Runs on your Mac" />
   <a href="https://github.com/bccyouragent/bcc/stargazers"><img src="https://img.shields.io/github/stars/bccyouragent/bcc?style=flat-square&logo=github&color=131416" alt="GitHub stars" /></a>
 </p>
@@ -38,19 +37,13 @@
 
 bcc가 회의를 녹음하고, Mac에서 받아써서, 오간 말을 전부 에이전트에게 넘겨요. 중간에 요약은 없어요.
 
-회의를 녹음하고, 내 컴퓨터에서 받아쓰고, 화자를 나눠 주는 Mac 메뉴 막대 앱이에요. 여기에 에이전트가 그 결과를 읽도록 가르치는 작은 오픈소스 스킬이 붙어요. 이메일의 숨은 참조(bcc)처럼, 사람들이 나눈 말의 사본을 에이전트가 조용히 받아요.
+회의를 녹음해 Mac에서 받아쓰고 화자를 나누는 메뉴 막대 앱과, 에이전트가 그 결과를 읽고 못 알아들은 것을 묻고 답을 저장하게 하는 작은 오픈소스 스킬이에요. 이메일의 숨은 참조(bcc)처럼, 에이전트가 회의의 사본을 받아요.
 
 <div align="center">
 <img src="../../docs/assets/demo.gif" alt="bcc" width="100%" />
 </div>
 
 ## 빠른 시작
-
-### 1. 설치
-
-편한 방법 하나를 고르세요.
-
-**1.1 에이전트에게 맡기기**
 
 Claude Code나 Codex에 이 글을 붙여 넣으세요.
 
@@ -60,27 +53,40 @@ Install bcc for me: https://github.com/bccyouragent/bcc
 Read skills/bcc/references/install.md and follow the steps.
 ```
 
-**1.2 앱 내려받기**
+<details>
+<summary>앱 내려받기 · 스킬 넣기</summary>
 
-<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="에이전트로 설치하기" /></a>
+<br />
+
+<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="또는 .dmg 직접 받기" /></a>
 
 앱을 열면 세 가지를 물어요. 마이크, 말하는 언어, 에이전트에게 알릴지. 마지막에 실제로 한 번 녹음해서 전체 흐름을 한 번 보고 끝나요.
-
-**1.3 스킬 넣기**
 
 ```bash
 npx skills add bccyouragent/bcc
 ```
 
-### 2. 단축키 하나로 녹음
+</details>
 
-어느 앱에서든 ⌃⌥R을 눌러요. 회의가 끝나면 한 번 더 눌러요. 키는 원하는 대로 바꿀 수 있어요.
+## 녹음만 하세요. 나머지는 에이전트가 해요.
 
-### 3. 에이전트가 이미 알아요
+bcc는 에이전트에게 깔아 주는 하네스예요. 에이전트가 회의를 읽고, 못 알아들은 것을 묻고, 답을 기억해요.
 
-Claude Code와 Codex가 다음 메시지에서 새 녹취를 알아채요. 붙여 넣을 것도, 입력할 것도 없어요.
+1. **녹음해요.** 단축키 한 번이에요(기본 ⌃⌥R). bcc가 오간 말을 Mac에서 전부 받아쓰고 목소리를 나눠요. 100개 언어를 받아써요.
+2. **에이전트가 읽어요.** 연결된 에이전트는 다음 메시지에서 새 녹취를 알아채고, 내 일에 대해 이미 아는 것과 함께 읽어요.
+3. **못 알아들은 것을 물어요.** 화자 2는 누구인가요? “플레인 엔진”은 제품 이름인가요? 답 끝에 한 번만 물어요.
+4. **bcc가 기억해요.** 답은 목소리, 그 사람에 대한 메모, 사전 낱말로 Mac 안의 평범한 파일에 저장돼요.
+5. **다음 회의는 바로 맞아요.** 그 목소리에 이름이 붙고 그 낱말이 바르게 적혀요. 물어볼 것이 갈수록 줄어요.
 
-녹취를 읽고 무엇이 정해졌는지, 무엇이 아직 열려 있는지, 누가 무엇을 하는지를 회의 시각과 함께 알려 줘요.
+```mermaid
+flowchart LR
+    A["⌃⌥R<br/>녹음"] --> B["Whisper<br/>내 Mac에서"]
+    B --> C["화자<br/>나누고 이름 붙이기"]
+    C --> D["transcript.md<br/>~/Meetings 안"]
+    D --> E["다음 메시지에<br/>한 줄"]
+    E --> F["에이전트가<br/>읽고 답하기"]
+    F -. "bcc name · bcc person · bcc word" .-> B
+```
 
 ## 특징
 
@@ -92,7 +98,6 @@ Claude Code와 Codex가 다음 메시지에서 새 녹취를 알아채요. 붙�
 | **에이전트가 이미 알아요** | Claude Code와 Codex가 다음 메시지에서 새 녹취를 알아채요. 붙여 넣을 것도, 입력할 것도 없어요. |
 | **목소리 이름은 한 번만** | 화자는 bcc가 알아서 나눠요. 한 명에게 이름을 붙이면 그 뒤 모든 회의에서 그 목소리를 알아봐요. |
 | **낱말도 한 번만 고치기** | 제품 이름, 사람 이름, 팀에서만 쓰는 말. 하나를 고치면 그다음부터 맞게 적어요. 에이전트가 가르칠 수도 있어요. |
-| **무료** | 계정도, 구독도, 녹음 횟수 제한도 없어요. 스킬은 MIT 라이선스예요. Mac 앱은 따로 받는 무료 앱이에요. 혼자 쓰는 것은 계속 무료예요. |
 
 ## 에이전트가 받는 것
 
@@ -129,36 +134,19 @@ Claude Code와 Codex가 다음 메시지에서 새 녹취를 알아채요. 붙�
 
 ## 어떻게 돌아가나요
 
-```mermaid
-flowchart LR
-    A["⌃⌥R<br/>녹음"] --> B["Whisper<br/>내 Mac에서"]
-    B --> C["화자<br/>나누고 이름 붙이기"]
-    C --> D["transcript.md<br/>~/Meetings 안"]
-    D --> E["다음 메시지에<br/>한 줄"]
-    E --> F["에이전트가<br/>읽고 답하기"]
-    F -. "bcc name · bcc word" .-> B
-```
-
 앱에서 「연결」을 누르면 Claude Code(`~/.claude/settings.json`)나 Codex(`~/.codex/hooks.json`)에 훅 하나가 들어가요. 새 녹취가 생기면 훅이 다음 메시지에 파일 위치를 붙이고, 에이전트가 내 Mac에서 그 파일을 읽어요. 고치기 전 설정 파일은 바로 옆에 사본으로 남고, 「연결 끊기」를 누르면 훅이 빠져요. Codex는 새 훅을 Codex 안에서 승인해야 실행해요.
 
 ## 회의할수록 좋아져요
 
-이름이나 낱말을 bcc에게 한 번만 알려 주세요. Mac에 기억해 두고 다음 회의는 알아서 맞게 적어요.
+에이전트가 목소리나 낱말을 한 번 물어봐요. bcc가 답을 Mac에 남겨 두고 다음 회의부터 알아서 맞혀요.
+
+```sh
+bcc name latest 2 "지훈"                    # a voice: recognized in every meeting after
+bcc person "지훈" "backend lead, owns the migration"   # a note about a person: your agent reads it next time
+bcc word "plane engine -> Plain engine"       # a word: written right from then on
+```
 
 <img src="../../docs/assets/dictionary.png" alt="bcc Dictionary" width="100%" />
-
-## 대시보드가 아니라, 내 에이전트를 위해 만들었어요.
-
-회의 도구는 사람이 훑어볼 노트를 써요. bcc는 일을 하는 쪽에 원문을 넘겨요.
-
-| | bcc | 클라우드 노트테이커<br><sub>통화에 들어오는 봇</sub> | 요약 앱<br><sub>대신 써 주는 노트</sub> | 음성 메모<br><sub>직접 붙여 넣기</sub> |
-|---|:---:|:---:|:---:|:---:|
-| 에이전트가 녹취 전문을 읽음 | **한 마디도 빠짐없이** | 내보내서 붙여 넣기 | 요약만 | 직접 붙여 넣기 |
-| 소리가 Mac 밖으로 안 나감 | **기기 안에서** | 업로드됨 | 업로드됨 | 기기 안에서 |
-| 통화뿐 아니라 회의실에서도 | **어느 방에서나** | 통화만 | 가능 | 가능 |
-| 화자를 나누고 이름 붙임 | **자동** | 가능 | 안 됨 | 안 됨 |
-| 회의에 봇이 안 들어옴 | **봇 없음** | 봇이 참가 | 봇 없음 | 봇 없음 |
-| 무료 | **무료** | 구독 | 구독 | 무료 |
 
 ## 명령줄
 
@@ -181,8 +169,12 @@ bcc title <id|latest> <title>   rename a recording
 bcc word "<term>"               teach a word bcc keeps getting wrong
 bcc word "<wrong> -> <right>"   fix a word every time it is misheard
 bcc words                       print the dictionary
-bcc people                      voices bcc recognizes
+bcc people                      voices bcc recognizes, and what is noted about people
+bcc person "<name>" "<note>"    note who someone is (role, team, how to tell them apart)
 bcc connect|disconnect claude|codex
+bcc notify                      which agent sessions hear about a new transcript
+bcc notify all                  every session (the default)
+bcc notify add|remove <folder>  only sessions opened in the folders you add
 ```
 
 ## 어디에 있나요
@@ -222,7 +214,7 @@ Claude Code와 Codex는 바로 돼요. Orca와 Herdr 안에서도요. bcc에는 
 <details>
 <summary><b>쓸수록 어떻게 좋아지나요?</b></summary>
 
-화자에게 이름을 한 번 붙이면 다음 회의부터 그 목소리를 알아봐요. 잘못 들은 낱말을 한 번 고치면 그 뒤로는 고쳐서 적어요. 둘 다 내 Mac의 평범한 파일에 남고, 에이전트가 명령줄로 더할 수도 있어요.
+에이전트가 못 알아들은 화자와 낱말을 물어봐요. 한 번 답하면 bcc가 그 목소리를 다음 회의에서 알아보고, 그 낱말을 그때부터 바르게 적어요. 전부 Mac 안의 평범한 파일에 남아요.
 </details>
 
 <details>

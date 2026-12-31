@@ -13,7 +13,6 @@
   <img src="https://img.shields.io/badge/Claude%20Code-ready-131416?style=flat-square" alt="Claude Code" />
   <img src="https://img.shields.io/badge/Codex-ready-131416?style=flat-square" alt="Codex" />
   <img src="https://img.shields.io/badge/macOS-14%2B-131416?style=flat-square&logo=apple&logoColor=white" alt="macOS 14+" />
-  <img src="https://img.shields.io/badge/price-free-E5503A?style=flat-square" alt="Free" />
   <img src="https://img.shields.io/badge/runs-on%20your%20Mac-E5503A?style=flat-square" alt="Runs on your Mac" />
   <a href="https://github.com/bccyouragent/bcc/stargazers"><img src="https://img.shields.io/github/stars/bccyouragent/bcc?style=flat-square&logo=github&color=131416" alt="GitHub stars" /></a>
 </p>
@@ -38,19 +37,13 @@
 
 bcc は会議を録音し、Mac の中で書き起こして、話された言葉をすべてエージェントに渡します。途中に要約は入りません。
 
-会議を録音し、自分のマシンで書き起こし、話者を分ける Mac のメニューバーアプリです。そこに、エージェントに結果の読み方を教える小さなオープンソースのスキルが付きます。メールの bcc のように、交わされた言葉の写しをエージェントが静かに受け取ります。
+会議を録音し、Mac 上で書き起こして話者を分けるメニューバーアプリと、エージェントにその結果を読ませ、分からなかったことを尋ねさせ、答えを保存させる小さなオープンソースのスキルです。メールの bcc のように、エージェントが会議の写しを受け取ります。
 
 <div align="center">
 <img src="../../docs/assets/demo.gif" alt="bcc" width="100%" />
 </div>
 
 ## クイックスタート
-
-### 1. インストール
-
-やりやすい方法を1つ選んでください。
-
-**1.1 エージェントに任せる**
 
 これを Claude Code か Codex に貼り付けてください。
 
@@ -60,27 +53,40 @@ Install bcc for me: https://github.com/bccyouragent/bcc
 Read skills/bcc/references/install.md and follow the steps.
 ```
 
-**1.2 アプリをダウンロード**
+<details>
+<summary>アプリをダウンロード · スキルを追加</summary>
 
-<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="エージェントでインストール" /></a>
+<br />
+
+<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="または .dmg を自分でダウンロード" /></a>
 
 開くと3つ聞かれます。マイク、話す言語、エージェントに知らせるかどうか。最後に実際に一度録音して、流れを最初から最後まで確かめます。
-
-**1.3 スキルを追加**
 
 ```bash
 npx skills add bccyouragent/bcc
 ```
 
-### 2. ショートカットひとつで録音
+</details>
 
-どのアプリからでも ⌃⌥R を押します。会議が終わったらもう一度。キーは好きなものに変えられます。
+## 録音するだけ。 あとはエージェントがやります。
 
-### 3. エージェントはもう持っている
+bcc はエージェントのためのハーネスです。エージェントが会議を読み、聞き取れなかったことを尋ね、答えを覚えます。
 
-Claude Code と Codex は、次のメッセージで新しい書き起こしに気づきます。貼り付けも入力もいりません。
+1. **録音する.** ショートカット1回(初期設定は ⌃⌥R)。bcc が Mac 上ですべての発言を書き起こし、声を分けます。100言語に対応。
+2. **エージェントが読む.** 接続したエージェントは次のメッセージで新しい文字起こしに気づき、あなたの仕事についてすでに知っていることと合わせて読みます。
+3. **分からなかったことを尋ねる.** 話者2は誰ですか？「プレーンエンジン」は製品名ですか？答えの最後に一度だけ尋ねます。
+4. **bcc が覚える.** 答えは、声、その人についてのメモ、辞書の言葉として、Mac 内の普通のファイルに保存されます。
+5. **次の会議は正しくなる.** その声には名前が付き、その言葉は正しく書かれます。質問は回を重ねるごとに減ります。
 
-文字起こしを読んで、何が決まったか、何が未決か、誰が何をするかを、会議内の時刻つきで答えます。
+```mermaid
+flowchart LR
+    A["⌃⌥R<br/>録音"] --> B["Whisper<br/>あなたの Mac で"]
+    B --> C["話者を<br/>分けて名前を付ける"]
+    C --> D["transcript.md<br/>~/Meetings の中"]
+    D --> E["次のメッセージに<br/>1行"]
+    E --> F["エージェントが<br/>読んで答える"]
+    F -. "bcc name · bcc person · bcc word" .-> B
+```
 
 ## 特長
 
@@ -92,7 +98,6 @@ Claude Code と Codex は、次のメッセージで新しい書き起こしに�
 | **エージェントはもう持っている** | Claude Code と Codex は、次のメッセージで新しい書き起こしに気づきます。貼り付けも入力もいりません。 |
 | **声の名前は一度だけ** | 話者は bcc が自動で分けます。ひとりに名前を付ければ、その後のすべての会議でその声を聞き分けます。 |
 | **言葉の修正も一度だけ** | 製品名、人名、チームだけの言い回し。ひとつ直せば、それ以降は正しく書きます。エージェントが教えることもできます。 |
-| **無料** | アカウントもサブスクリプションも録音回数の上限もありません。スキルは MIT ライセンスです。Mac アプリは別に入手する無料アプリで、ひとりで使うぶんにはずっと無料です。 |
 
 ## エージェントが受け取るもの
 
@@ -129,36 +134,19 @@ Claude Code と Codex は、次のメッセージで新しい書き起こしに�
 
 ## 仕組み
 
-```mermaid
-flowchart LR
-    A["⌃⌥R<br/>録音"] --> B["Whisper<br/>あなたの Mac で"]
-    B --> C["話者を<br/>分けて名前を付ける"]
-    C --> D["transcript.md<br/>~/Meetings の中"]
-    D --> E["次のメッセージに<br/>1行"]
-    E --> F["エージェントが<br/>読んで答える"]
-    F -. "bcc name · bcc word" .-> B
-```
-
 アプリで「接続」を押すと、Claude Code（`~/.claude/settings.json`）または Codex（`~/.codex/hooks.json`）にフックが1つ入ります。新しい文字起こしができると、フックが次のメッセージにファイルの場所を付け、エージェントがあなたの Mac でそのファイルを読みます。変更前の設定ファイルはすぐ隣にコピーが残り、「接続解除」でフックが外れます。Codex は新しいフックを Codex 内で承認してから実行します。
 
 ## 会議のたびに良くなる
 
-名前や言葉を一度だけ bcc に教えてください。Mac に覚えておき、次の会議では自分で正しく書きます。
+エージェントが声や言葉について一度だけ尋ねます。bcc は答えを Mac に残し、次の会議からは自分で正しく書きます。
+
+```sh
+bcc name latest 2 "ジフン"                    # a voice: recognized in every meeting after
+bcc person "ジフン" "backend lead, owns the migration"   # a note about a person: your agent reads it next time
+bcc word "plane engine -> Plain engine"       # a word: written right from then on
+```
 
 <img src="../../docs/assets/dictionary.png" alt="bcc Dictionary" width="100%" />
-
-## ダッシュボードのためではなく、 あなたのエージェントのために。
-
-会議ツールは、人が流し読みするメモを書きます。bcc は、仕事をする側に原文を渡します。
-
-| | bcc | クラウド議事録ツール<br><sub>通話に参加するボット</sub> | 要約アプリ<br><sub>代わりに書かれるメモ</sub> | ボイスメモ<br><sub>自分で貼り付ける</sub> |
-|---|:---:|:---:|:---:|:---:|
-| エージェントが全文を読む | **一語残らず** | 書き出して貼り付け | 要約のみ | 自分で貼り付け |
-| 音声が Mac の外に出ない | **端末内** | アップロード | アップロード | 端末内 |
-| 通話だけでなく会議室でも | **どの部屋でも** | 通話のみ | 可 | 可 |
-| 話者を分けて名前を付ける | **自動** | 可 | 不可 | 不可 |
-| 会議にボットが入らない | **ボットなし** | ボットが参加 | ボットなし | ボットなし |
-| 無料 | **無料** | サブスク | サブスク | 無料 |
 
 ## コマンドライン
 
@@ -181,8 +169,12 @@ bcc title <id|latest> <title>   rename a recording
 bcc word "<term>"               teach a word bcc keeps getting wrong
 bcc word "<wrong> -> <right>"   fix a word every time it is misheard
 bcc words                       print the dictionary
-bcc people                      voices bcc recognizes
+bcc people                      voices bcc recognizes, and what is noted about people
+bcc person "<name>" "<note>"    note who someone is (role, team, how to tell them apart)
 bcc connect|disconnect claude|codex
+bcc notify                      which agent sessions hear about a new transcript
+bcc notify all                  every session (the default)
+bcc notify add|remove <folder>  only sessions opened in the folders you add
 ```
 
 ## 保存場所
@@ -222,7 +214,7 @@ Claude Code と Codex はそのまま使えます。Orca や Herdr の中でも�
 <details>
 <summary><b>使うほどどう良くなりますか？</b></summary>
 
-話者に一度名前を付けると、以降の会議でその声を聞き分けます。聞き間違えた言葉を一度直すと、それ以降は直して書きます。どちらも Mac 上のふつうのファイルに残り、エージェントがコマンドラインから追加することもできます。
+エージェントが、分からなかった話者や言葉について尋ねます。一度答えれば、bcc はその声を次の会議で認識し、その言葉を以後正しく書きます。すべて Mac 内の普通のファイルに残ります。
 </details>
 
 <details>

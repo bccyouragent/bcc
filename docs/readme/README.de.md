@@ -13,7 +13,6 @@
   <img src="https://img.shields.io/badge/Claude%20Code-ready-131416?style=flat-square" alt="Claude Code" />
   <img src="https://img.shields.io/badge/Codex-ready-131416?style=flat-square" alt="Codex" />
   <img src="https://img.shields.io/badge/macOS-14%2B-131416?style=flat-square&logo=apple&logoColor=white" alt="macOS 14+" />
-  <img src="https://img.shields.io/badge/price-free-E5503A?style=flat-square" alt="Free" />
   <img src="https://img.shields.io/badge/runs-on%20your%20Mac-E5503A?style=flat-square" alt="Runs on your Mac" />
   <a href="https://github.com/bccyouragent/bcc/stargazers"><img src="https://img.shields.io/github/stars/bccyouragent/bcc?style=flat-square&logo=github&color=131416" alt="GitHub stars" /></a>
 </p>
@@ -38,19 +37,13 @@
 
 bcc nimmt den Raum auf, transkribiert auf deinem Mac und gibt deinem Agenten jedes Wort. Ohne Zusammenfassung dazwischen.
 
-Eine Menüleisten-App für den Mac, die ein Meeting aufnimmt, es auf deinem Rechner transkribiert und die Sprecher trennt, dazu ein kleiner Open-Source-Skill, der deinem Agenten beibringt, das Ergebnis zu lesen. Wie die Blindkopie (bcc) einer E-Mail bekommt dein Agent still eine Kopie dessen, was gesagt wurde.
+Eine Mac-Menüleisten-App, die ein Meeting aufnimmt, es auf deinem Rechner transkribiert und die Sprecher trennt, plus ein kleiner Open-Source-Skill, der deinen Agenten das Ergebnis lesen, nach Unverstandenem fragen und deine Antworten speichern lässt. Wie die Bcc-Zeile einer E-Mail: Dein Agent bekommt eine Kopie des Meetings.
 
 <div align="center">
 <img src="../../docs/assets/demo.gif" alt="bcc" width="100%" />
 </div>
 
 ## Schnellstart
-
-### 1. Installieren
-
-Nimm, was für dich passt.
-
-**1.1 Oder lass es deinen Agenten einrichten**
 
 Füge das in Claude Code oder Codex ein:
 
@@ -60,27 +53,40 @@ Install bcc for me: https://github.com/bccyouragent/bcc
 Read skills/bcc/references/install.md and follow the steps.
 ```
 
-**1.2 App herunterladen**
+<details>
+<summary>App herunterladen · Skill hinzufügen</summary>
 
-<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Mit deinem Agenten installieren" /></a>
+<br />
+
+<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="oder lade die .dmg selbst" /></a>
 
 Beim Öffnen fragt die Einrichtung drei Dinge: das Mikrofon, deine Sprache und ob deine Agenten Bescheid bekommen sollen. Sie endet mit einer echten Aufnahme, damit du den ganzen Ablauf einmal siehst.
-
-**1.3 Skill hinzufügen**
 
 ```bash
 npx skills add bccyouragent/bcc
 ```
 
-### 2. Ein Kürzel zum Aufnehmen
+</details>
 
-Drück ⌃⌥R in jeder App. Drück es noch einmal, wenn das Meeting endet. Nimm die Tasten, die dir gefallen.
+## Du nimmst auf. Dein Agent macht den Rest.
 
-### 3. Dein Agent hat es schon
+bcc ist ein Harness für deinen Agenten. Er liest das Meeting, fragt nach, was er nicht verstanden hat, und merkt sich deine Antwort.
 
-Claude Code und Codex erfahren in ihrer nächsten Nachricht vom neuen Transkript. Nichts einzufügen. Nichts zu tippen.
+1. **Du nimmst auf.** Ein Kurzbefehl, standardmäßig ⌃⌥R. bcc schreibt jedes Wort auf deinem Mac mit, in 100 Sprachen, und trennt die Stimmen.
+2. **Dein Agent liest es.** Ein verbundener Agent erfährt in seiner nächsten Nachricht vom neuen Transkript und liest es mit dem, was er über deine Arbeit schon weiß.
+3. **Er fragt, was ihm entgangen ist.** Wer ist Sprecher 2? Ist „plane engine“ ein Produktname? Er fragt einmal, am Ende seiner Antwort.
+4. **bcc merkt es sich.** Deine Antwort wird als Stimme, als Notiz zu dieser Person oder als Wörterbucheintrag gespeichert, in einfachen Dateien auf deinem Mac.
+5. **Das nächste Meeting stimmt.** bcc benennt diese Stimme und schreibt dieses Wort von selbst richtig. Die Fragen werden jedes Mal weniger.
 
-Er liest das Transkript und sagt dir, was entschieden wurde, was offen ist und wer was macht, mit der Zeit jedes Punkts.
+```mermaid
+flowchart LR
+    A["⌃⌥R<br/>aufnehmen"] --> B["Whisper<br/>auf deinem Mac"]
+    B --> C["Sprecher<br/>getrennt und benannt"]
+    C --> D["transcript.md<br/>in ~/Meetings"]
+    D --> E["Eine Zeile<br/>in deiner nächsten Nachricht"]
+    E --> F["Agent liest es<br/>und antwortet"]
+    F -. "bcc name · bcc person · bcc word" .-> B
+```
 
 ## Highlights
 
@@ -92,7 +98,6 @@ Er liest das Transkript und sagt dir, was entschieden wurde, was offen ist und w
 | **Dein Agent hat es schon** | Claude Code und Codex erfahren in ihrer nächsten Nachricht vom neuen Transkript. Nichts einzufügen. Nichts zu tippen. |
 | **Eine Stimme einmal benennen** | bcc trennt Sprecher von selbst. Gib einem einen Namen, und es kennt diese Stimme in jedem späteren Meeting. |
 | **Ein Wort einmal korrigieren** | Produktnamen, Personen, Team-Jargon. Korrigiere eines, und bcc schreibt es von da an richtig. Dein Agent kann es ihm auch beibringen. |
-| **Kostenlos** | Kein Konto, kein Abo, kein Aufnahmelimit. Der Skill steht unter MIT-Lizenz. Die Mac-App ist ein separater, kostenloser Download. Allein genutzt bleibt sie kostenlos. |
 
 ## Was dein Agent bekommt
 
@@ -129,36 +134,19 @@ Der Skill `/bcc` sagt dem Agenten, wie er es liest: wer wer ist, was entschieden
 
 ## So funktioniert es
 
-```mermaid
-flowchart LR
-    A["⌃⌥R<br/>aufnehmen"] --> B["Whisper<br/>auf deinem Mac"]
-    B --> C["Sprecher<br/>getrennt und benannt"]
-    C --> D["transcript.md<br/>in ~/Meetings"]
-    D --> E["Eine Zeile<br/>in deiner nächsten Nachricht"]
-    E --> F["Agent liest es<br/>und antwortet"]
-    F -. "bcc name · bcc word" .-> B
-```
-
 „Verbinden“ in der App fügt Claude Code (`~/.claude/settings.json`) oder Codex (`~/.codex/hooks.json`) einen Hook hinzu. Gibt es ein neues Transkript, hängt der Hook den Dateipfad an deine nächste Nachricht, und der Agent liest die Datei auf deinem Mac. Eine Kopie der vorherigen Einstellungsdatei bleibt daneben liegen, und „Trennen“ entfernt den Hook. Codex führt einen neuen Hook erst aus, nachdem du ihn in Codex genehmigt hast.
 
 ## Wird mit jedem Meeting besser
 
-Sag bcc einen Namen oder ein Wort ein einziges Mal. Es merkt es sich auf deinem Mac und schreibt es im nächsten Meeting von selbst richtig.
+Dein Agent fragt einmal nach einer Stimme oder einem Wort. bcc behält deine Antwort auf deinem Mac und liegt beim nächsten Meeting von selbst richtig.
+
+```sh
+bcc name latest 2 "Jihun"                    # a voice: recognized in every meeting after
+bcc person "Jihun" "backend lead, owns the migration"   # a note about a person: your agent reads it next time
+bcc word "plane engine -> Plain engine"       # a word: written right from then on
+```
 
 <img src="../../docs/assets/dictionary.png" alt="bcc Dictionary" width="100%" />
-
-## Gebaut für deinen Agenten, nicht für ein Dashboard.
-
-Meeting-Tools schreiben Notizen zum Überfliegen. bcc gibt die Quelle an den weiter, der deine Arbeit macht.
-
-| | bcc | Cloud-Notizdienste<br><sub>Bots, die deinen Calls beitreten</sub> | Zusammenfassungs-Apps<br><sub>Notizen, für dich geschrieben</sub> | Sprachmemos<br><sub>und selbst einfügen</sub> |
-|---|:---:|:---:|:---:|:---:|
-| Dein Agent liest das ganze Transkript | **Jedes Wort** | Exportieren und einfügen | Nur Zusammenfassung | Selbst einfügen |
-| Audio verlässt deinen Mac nie | **Auf dem Gerät** | Hochgeladen | Hochgeladen | Auf dem Gerät |
-| Funktioniert im Raum, nicht nur in Calls | **Jeder Raum** | Nur Calls | Ja | Ja |
-| Sprecher getrennt und benannt | **Automatisch** | Ja | Nein | Nein |
-| Kein Bot im Meeting | **Kein Bot** | Ein Bot tritt bei | Kein Bot | Kein Bot |
-| Kostenlos | **Kostenlos** | Abo | Abo | Kostenlos |
 
 ## Kommandozeile
 
@@ -181,8 +169,12 @@ bcc title <id|latest> <title>   rename a recording
 bcc word "<term>"               teach a word bcc keeps getting wrong
 bcc word "<wrong> -> <right>"   fix a word every time it is misheard
 bcc words                       print the dictionary
-bcc people                      voices bcc recognizes
+bcc people                      voices bcc recognizes, and what is noted about people
+bcc person "<name>" "<note>"    note who someone is (role, team, how to tell them apart)
 bcc connect|disconnect claude|codex
+bcc notify                      which agent sessions hear about a new transcript
+bcc notify all                  every session (the default)
+bcc notify add|remove <folder>  only sessions opened in the folders you add
 ```
 
 ## Wo was liegt
@@ -222,7 +214,7 @@ Ja, wenn der Call über deine Lautsprecher läuft. bcc hört den Raum, also auch
 <details>
 <summary><b>Wie wird es mit der Zeit besser?</b></summary>
 
-Benenne einen Sprecher einmal, und bcc erkennt diese Stimme in späteren Meetings. Korrigiere ein falsch gehörtes Wort einmal, und es ist von da an korrigiert. Beides liegt in einfachen Dateien auf deinem Mac, und dein Agent kann über die Kommandozeile ergänzen.
+Dein Agent fragt dich nach Sprechern und Wörtern, die er nicht verstanden hat. Antworte einmal: bcc erkennt diese Stimme in späteren Meetings und schreibt dieses Wort von da an richtig. Alles liegt in einfachen Dateien auf deinem Mac.
 </details>
 
 <details>

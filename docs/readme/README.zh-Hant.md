@@ -13,7 +13,6 @@
   <img src="https://img.shields.io/badge/Claude%20Code-ready-131416?style=flat-square" alt="Claude Code" />
   <img src="https://img.shields.io/badge/Codex-ready-131416?style=flat-square" alt="Codex" />
   <img src="https://img.shields.io/badge/macOS-14%2B-131416?style=flat-square&logo=apple&logoColor=white" alt="macOS 14+" />
-  <img src="https://img.shields.io/badge/price-free-E5503A?style=flat-square" alt="Free" />
   <img src="https://img.shields.io/badge/runs-on%20your%20Mac-E5503A?style=flat-square" alt="Runs on your Mac" />
   <a href="https://github.com/bccyouragent/bcc/stargazers"><img src="https://img.shields.io/github/stars/bccyouragent/bcc?style=flat-square&logo=github&color=131416" alt="GitHub stars" /></a>
 </p>
@@ -38,19 +37,13 @@
 
 bcc 錄下會議，在你的 Mac 上轉寫，把每一句話都交給你的代理。中間沒有摘要。
 
-一款 Mac 選單列 App：錄下會議，在你的電腦上轉寫並區分發言人；再加上一個小小的開源技能，教你的代理讀懂結果。就像郵件裡的密件副本（bcc），你的代理悄悄收到一份大家說過的話。
+一個 Mac 選單列 App，錄下會議、在本機轉寫並區分發言人；再加一個小小的開源技能，讓你的代理讀結果、問清楚沒聽懂的地方並儲存你的回答。就像電子郵件裡的密件副本（bcc），你的代理會收到一份會議的副本。
 
 <div align="center">
 <img src="../../docs/assets/demo.gif" alt="bcc" width="100%" />
 </div>
 
 ## 快速開始
-
-### 1. 安裝
-
-選一種順手的方式。
-
-**1.1 或者讓代理來裝**
 
 把這段話貼到 Claude Code 或 Codex：
 
@@ -60,27 +53,40 @@ Install bcc for me: https://github.com/bccyouragent/bcc
 Read skills/bcc/references/install.md and follow the steps.
 ```
 
-**1.2 下載 App**
+<details>
+<summary>下載 App · 加入技能</summary>
 
-<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="讓代理來安裝" /></a>
+<br />
+
+<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="或自己下載 .dmg" /></a>
 
 打開後會問三件事：麥克風、你說的語言、要不要告訴你的代理。最後會真的錄一次，讓你把整個流程走一遍。
-
-**1.3 加入技能**
 
 ```bash
 npx skills add bccyouragent/bcc
 ```
 
-### 2. 一個快捷鍵開始錄音
+</details>
 
-在任何 App 裡按 ⌃⌥R。會議結束再按一次。按鍵可以隨意更換。
+## 你只管錄音。 其餘的交給代理。
 
-### 3. 你的代理已經拿到了
+bcc 是幫代理裝上的一套工具。代理讀會議內容，問清楚它沒聽懂的地方，並記住你的回答。
 
-Claude Code 和 Codex 會在下一則訊息裡得知有新的轉寫。不用貼上，也不用輸入。
+1. **你來錄音.** 按一次快速鍵（預設 ⌃⌥R）。bcc 在你的 Mac 上逐字轉寫，並區分不同的聲音，支援 100 種語言。
+2. **代理來讀.** 已連接的代理會在下一則訊息裡得知有新的逐字稿，並結合它對你工作的了解來讀。
+3. **它會問沒聽懂的地方.** 發言人 2 是誰？「plane engine」是產品名稱嗎？它只在回答的最後問一次。
+4. **bcc 記住.** 你的回答會存成聲音、關於這個人的備註或詞典裡的詞，都在你 Mac 上的一般檔案裡。
+5. **下一次會議就對了.** bcc 會自己認出那個聲音、寫對那個詞。要問的問題一次比一次少。
 
-它會讀完逐字稿，告訴你決定了什麼、還有什麼沒決定、誰做什麼，每一項都附上會議中的時間。
+```mermaid
+flowchart LR
+    A["⌃⌥R<br/>錄音"] --> B["Whisper<br/>在你的 Mac 上"]
+    B --> C["說話者<br/>分開並命名"]
+    C --> D["transcript.md<br/>在 ~/Meetings 裡"]
+    D --> E["下一則訊息裡<br/>多一行"]
+    E --> F["代理<br/>讀完並回答"]
+    F -. "bcc name · bcc person · bcc word" .-> B
+```
 
 ## 特色
 
@@ -92,7 +98,6 @@ Claude Code 和 Codex 會在下一則訊息裡得知有新的轉寫。不用貼�
 | **你的代理已經拿到了** | Claude Code 和 Codex 會在下一則訊息裡得知有新的轉寫。不用貼上，也不用輸入。 |
 | **聲音只需命名一次** | bcc 會自己區分發言人。為其中一位取個名字，之後的每場會議它都認得這個聲音。 |
 | **詞語只需改一次** | 產品名、人名、團隊裡的行話。更正一次，bcc 之後都會寫對。你的代理也可以教它。 |
-| **免費** | 不用註冊，沒有訂閱，錄音次數不限。技能採用 MIT 授權。Mac App 是另外下載的免費 App，個人使用一直免費。 |
 
 ## 代理拿到的是什麼
 
@@ -129,36 +134,19 @@ Claude Code 和 Codex 會在下一則訊息裡得知有新的轉寫。不用貼�
 
 ## 運作方式
 
-```mermaid
-flowchart LR
-    A["⌃⌥R<br/>錄音"] --> B["Whisper<br/>在你的 Mac 上"]
-    B --> C["說話者<br/>分開並命名"]
-    C --> D["transcript.md<br/>在 ~/Meetings 裡"]
-    D --> E["下一則訊息裡<br/>多一行"]
-    E --> F["代理<br/>讀完並回答"]
-    F -. "bcc name · bcc word" .-> B
-```
-
 在 App 裡按「連接」，會替 Claude Code（`~/.claude/settings.json`）或 Codex（`~/.codex/hooks.json`）加一個 hook。有新逐字稿時，hook 把檔案位置加到你的下一則訊息裡，代理在你的 Mac 上讀這個檔案。修改前的設定檔會在旁邊留一份副本，按「中斷連接」就移除 hook。Codex 要你在 Codex 裡核准後才會執行新的 hook。
 
 ## 每開一次會都更好
 
-名字或詞語只要告訴 bcc 一次。它會記在你的 Mac 上，下次會議自己就能寫對。
+代理只問一次某個聲音或某個詞。bcc 把你的回答留在 Mac 上，下一次會議自己就能寫對。
+
+```sh
+bcc name latest 2 "志勳"                    # a voice: recognized in every meeting after
+bcc person "志勳" "backend lead, owns the migration"   # a note about a person: your agent reads it next time
+bcc word "plane engine -> Plain engine"       # a word: written right from then on
+```
 
 <img src="../../docs/assets/dictionary.png" alt="bcc Dictionary" width="100%" />
-
-## 為你的代理而做， 不是為了一塊儀表板。
-
-會議工具寫的是給人掃一眼的筆記。bcc 把原文交給真正替你做事的那一方。
-
-| | bcc | 雲端會議記錄<br><sub>加入通話的機器人</sub> | 摘要 App<br><sub>替你寫好的筆記</sub> | 語音備忘錄<br><sub>自己再貼進去</sub> |
-|---|:---:|:---:|:---:|:---:|
-| 代理讀到完整轉寫 | **一字不漏** | 匯出再貼上 | 只有摘要 | 自己貼上 |
-| 音訊不離開你的 Mac | **在裝置上** | 上傳 | 上傳 | 在裝置上 |
-| 不只通話，會議室裡也能用 | **任何房間** | 僅通話 | 可以 | 可以 |
-| 區分發言人並命名 | **自動** | 可以 | 不行 | 不行 |
-| 會議裡沒有機器人 | **沒有機器人** | 機器人加入 | 沒有機器人 | 沒有機器人 |
-| 免費 | **免費** | 訂閱 | 訂閱 | 免費 |
 
 ## 命令列
 
@@ -181,8 +169,12 @@ bcc title <id|latest> <title>   rename a recording
 bcc word "<term>"               teach a word bcc keeps getting wrong
 bcc word "<wrong> -> <right>"   fix a word every time it is misheard
 bcc words                       print the dictionary
-bcc people                      voices bcc recognizes
+bcc people                      voices bcc recognizes, and what is noted about people
+bcc person "<name>" "<note>"    note who someone is (role, team, how to tell them apart)
 bcc connect|disconnect claude|codex
+bcc notify                      which agent sessions hear about a new transcript
+bcc notify all                  every session (the default)
+bcc notify add|remove <folder>  only sessions opened in the folders you add
 ```
 
 ## 東西放在哪裡
@@ -222,7 +214,7 @@ Claude Code 和 Codex 開箱即用，在 Orca 和 Herdr 裡也一樣。bcc 還�
 <details>
 <summary><b>它是怎麼越用越好的？</b></summary>
 
-為發言人命名一次，之後的會議裡 bcc 就認得這個聲音。把聽錯的詞更正一次，之後都會自動改對。兩者都存在你 Mac 上的一般檔案裡，你的代理也可以透過命令列補充。
+代理會問你它沒聽懂的發言人和詞。回答一次，bcc 就能在之後的會議裡認出那個聲音，並從此把那個詞寫對。這些都儲存在你 Mac 上的一般檔案裡。
 </details>
 
 <details>
