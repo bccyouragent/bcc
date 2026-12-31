@@ -35,7 +35,7 @@
 
 </div>
 
-bcc records the room, transcribes it on your Mac, and hands your agent every word. No summary in between.
+Record with one shortcut. Your agent reads every word, asks about what it could not make out, and understands the next meeting better.
 
 A Mac menu bar app that records a meeting, transcribes it on your machine and separates the speakers, plus a small open-source skill that makes your agent read the result, ask about what it could not make out and save your answers. Like the bcc line on an email, your agent gets a copy of the meeting.
 
@@ -68,9 +68,21 @@ npx skills add bccyouragent/bcc
 
 </details>
 
-## You record. Your agent does the rest.
+## Why bcc
 
-bcc is a harness for your agent. It reads the meeting, asks what it could not make out, and remembers your answer.
+**You were in the meeting. Your agent wasn't.**
+
+Your agent writes the code, files the tickets and drafts the reply. The meeting where that work was decided never reaches it. So you retell it from memory, or paste in a summary that lost the point.
+
+bcc is the bcc line of an email, for the room. Your agent gets its own copy of what was said, and all you do is record.
+
+| | |
+|---|---|
+| **You record. Your agent does the rest.** | bcc is a harness for your agent. It reads the meeting, asks what it could not make out, and remembers your answer. |
+| **The more you record, the more it understands.** | Your agent asks about a voice or a word once. bcc keeps your answer on your Mac and gets the next meeting right by itself. |
+| **Summaries lose the part you needed.** | Because the summary is where meaning gets lost. Your agent has the context a generic summarizer lacks, so it reads the full transcript and answers in terms of your actual work. |
+
+## You record. Your agent does the rest.
 
 1. **You record.** One shortcut, ⌃⌥R by default. bcc writes down every word on your Mac, in 100 languages, and tells the voices apart.
 2. **Your agent reads it.** A connected agent hears about the new transcript in its next message and reads it with what it already knows about your work.
@@ -88,16 +100,13 @@ flowchart LR
     F -. "bcc name · bcc person · bcc word" .-> B
 ```
 
-## Highlights
+## At its core, bcc is a skill. The app is its microphone.
 
-| | |
-|---|---|
-| **One shortcut to record** | Press ⌃⌥R from any app. Press it again when the meeting ends. Use any keys you like. |
-| **Transcribed on your Mac** | Transcription runs locally on Apple Silicon, in 100 languages. Audio and text stay in a folder you own. |
-| **Knows who said what** | Voices are separated automatically. Name a speaker once and bcc recognizes them next time. |
-| **Your agent already has it** | Claude Code and Codex hear about a new transcript in their next message. Nothing to paste. Nothing to type. |
-| **Name a voice once** | bcc separates speakers by itself. Put a name on one, and it knows that voice in every meeting after. |
-| **Fix a word once** | Product names, people, team slang. Correct one and bcc writes it right from then on. Your agent can teach it too. |
+What you install into your agent is a page of open-source Markdown: how to read a meeting, what to ask, and where to save the answer. The Mac app records and transcribes so the skill has something to read.
+
+- **An open skill.** MIT licensed, and short enough to read. Change how your agent reads a meeting by editing a text file.
+- **Plain files.** Transcripts are Markdown in `~/Meetings`. Names, notes and words are files in `~/.config/bcc`. Your agent can do everything from the command line.
+- **On your Mac.** Recording, transcription and voices run locally. No account, no usage data, free.
 
 ## What your agent gets
 
@@ -163,7 +172,7 @@ bcc stop [--no-wait]            stop, transcribe, print the transcript path
 bcc list [--limit N] [--json]   recordings, newest first
 bcc show [id|latest]            print a transcript
 bcc path [id|latest]            print a recording folder
-bcc transcribe <audio file> [--language xx] [--speakers N]
+bcc transcribe <audio file> [--language xx] [--speakers N] [--whisper]
 bcc name <id|latest> <speaker number> <name>    name a voice; bcc recognizes it next time
 bcc title <id|latest> <title>   rename a recording
 bcc word "<term>"               teach a word bcc keeps getting wrong
@@ -175,6 +184,7 @@ bcc connect|disconnect claude|codex
 bcc notify                      which agent sessions hear about a new transcript
 bcc notify [claude|codex] all   every session (the default)
 bcc notify [claude|codex] add|remove <folder>   only sessions opened in the folders you add
+bcc quit [--force]              quit the app (refuses while recording unless --force)
 ```
 
 ## Where things are

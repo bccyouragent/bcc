@@ -35,7 +35,7 @@
 
 </div>
 
-bcc가 회의를 녹음하고, Mac에서 받아써서, 오간 말을 전부 에이전트에게 넘겨요. 중간에 요약은 없어요.
+단축키 한 번으로 녹음하세요. 에이전트가 오간 말을 전부 읽고, 못 알아들은 것을 묻고, 다음 회의를 더 잘 이해해요.
 
 회의를 녹음해 Mac에서 받아쓰고 화자를 나누는 메뉴 막대 앱과, 에이전트가 그 결과를 읽고 못 알아들은 것을 묻고 답을 저장하게 하는 작은 오픈소스 스킬이에요. 이메일의 숨은 참조(bcc)처럼, 에이전트가 회의의 사본을 받아요.
 
@@ -68,9 +68,21 @@ npx skills add bccyouragent/bcc
 
 </details>
 
-## 녹음만 하세요. 나머지는 에이전트가 해요.
+## 왜 bcc인가요
 
-bcc는 에이전트에게 깔아 주는 하네스예요. 에이전트가 회의를 읽고, 못 알아들은 것을 묻고, 답을 기억해요.
+**나는 회의에 있었어요. 에이전트는 없었어요.**
+
+에이전트는 코드를 짜고, 티켓을 만들고, 답장을 써요. 그런데 그 일이 정해진 회의는 에이전트에게 닿지 않아요. 그래서 기억나는 대로 다시 설명하거나, 중요한 대목이 빠진 요약을 붙여 넣게 돼요.
+
+bcc는 이메일의 숨은 참조를 회의실로 가져온 거예요. 에이전트가 오간 말의 사본을 직접 받고, 나는 녹음만 하면 돼요.
+
+| | |
+|---|---|
+| **녹음만 하세요. 나머지는 에이전트가 해요.** | bcc는 에이전트에게 깔아 주는 하네스예요. 에이전트가 회의를 읽고, 못 알아들은 것을 묻고, 답을 기억해요. |
+| **많이 녹음할수록, 더 잘 알아들어요.** | 에이전트가 목소리나 낱말을 한 번 물어봐요. bcc가 답을 Mac에 남겨 두고 다음 회의부터 알아서 맞혀요. |
+| **요약은 정작 필요한 부분을 놓쳐요.** | 뜻이 사라지는 곳이 요약이기 때문이에요. 내 에이전트는 일반 요약기에 없는 맥락을 갖고 있어서, 녹취 전문을 읽고 내 실제 일에 맞춰 답해요. |
+
+## 녹음만 하세요. 나머지는 에이전트가 해요.
 
 1. **녹음해요.** 단축키 한 번이에요(기본 ⌃⌥R). bcc가 오간 말을 Mac에서 전부 받아쓰고 목소리를 나눠요. 100개 언어를 받아써요.
 2. **에이전트가 읽어요.** 연결된 에이전트는 다음 메시지에서 새 녹취를 알아채고, 내 일에 대해 이미 아는 것과 함께 읽어요.
@@ -88,16 +100,13 @@ flowchart LR
     F -. "bcc name · bcc person · bcc word" .-> B
 ```
 
-## 특징
+## bcc의 본체는 스킬이에요. 앱은 마이크일 뿐이에요.
 
-| | |
-|---|---|
-| **단축키 하나로 녹음** | 어느 앱에서든 ⌃⌥R을 눌러요. 회의가 끝나면 한 번 더 눌러요. 키는 원하는 대로 바꿀 수 있어요. |
-| **내 Mac에서 받아쓰기** | 받아쓰기가 Apple Silicon에서 바로 돌아요. 100개 언어를 받아쓰고, 소리와 글은 내 폴더에 남아요. |
-| **누가 말했는지 알아요** | 목소리를 자동으로 나눠요. 화자에게 이름을 한 번 붙이면 다음부터 알아봐요. |
-| **에이전트가 이미 알아요** | Claude Code와 Codex가 다음 메시지에서 새 녹취를 알아채요. 붙여 넣을 것도, 입력할 것도 없어요. |
-| **목소리 이름은 한 번만** | 화자는 bcc가 알아서 나눠요. 한 명에게 이름을 붙이면 그 뒤 모든 회의에서 그 목소리를 알아봐요. |
-| **낱말도 한 번만 고치기** | 제품 이름, 사람 이름, 팀에서만 쓰는 말. 하나를 고치면 그다음부터 맞게 적어요. 에이전트가 가르칠 수도 있어요. |
+에이전트에 깔리는 것은 공개된 Markdown 한 장이에요. 회의를 어떻게 읽고, 무엇을 묻고, 답을 어디에 저장할지가 적혀 있어요. Mac 앱은 그 스킬이 읽을 녹취를 만들어 줘요.
+
+- **열려 있는 스킬.** MIT 라이선스이고, 읽어 볼 만큼 짧아요. 글 파일 하나를 고치면 에이전트가 회의를 읽는 방식이 바뀌어요.
+- **평범한 파일.** 녹취는 `~/Meetings` 안의 Markdown이에요. 이름, 메모, 낱말은 `~/.config/bcc` 안의 파일이에요. 에이전트는 명령줄로 전부 다룰 수 있어요.
+- **내 Mac 안에서.** 녹음, 받아쓰기, 목소리 구분이 전부 내 Mac에서 돌아요. 계정이 없고, 사용 기록도 모으지 않아요. 무료예요.
 
 ## 에이전트가 받는 것
 
@@ -163,7 +172,7 @@ bcc stop [--no-wait]            stop, transcribe, print the transcript path
 bcc list [--limit N] [--json]   recordings, newest first
 bcc show [id|latest]            print a transcript
 bcc path [id|latest]            print a recording folder
-bcc transcribe <audio file> [--language xx] [--speakers N]
+bcc transcribe <audio file> [--language xx] [--speakers N] [--whisper]
 bcc name <id|latest> <speaker number> <name>    name a voice; bcc recognizes it next time
 bcc title <id|latest> <title>   rename a recording
 bcc word "<term>"               teach a word bcc keeps getting wrong
@@ -175,6 +184,7 @@ bcc connect|disconnect claude|codex
 bcc notify                      which agent sessions hear about a new transcript
 bcc notify [claude|codex] all   every session (the default)
 bcc notify [claude|codex] add|remove <folder>   only sessions opened in the folders you add
+bcc quit [--force]              quit the app (refuses while recording unless --force)
 ```
 
 ## 어디에 있나요

@@ -35,7 +35,7 @@
 
 </div>
 
-bcc nimmt den Raum auf, transkribiert auf deinem Mac und gibt deinem Agenten jedes Wort. Ohne Zusammenfassung dazwischen.
+Nimm mit einem Kurzbefehl auf. Dein Agent liest jedes Wort, fragt nach, was er nicht verstanden hat, und versteht das nächste Meeting besser.
 
 Eine Mac-Menüleisten-App, die ein Meeting aufnimmt, es auf deinem Rechner transkribiert und die Sprecher trennt, plus ein kleiner Open-Source-Skill, der deinen Agenten das Ergebnis lesen, nach Unverstandenem fragen und deine Antworten speichern lässt. Wie die Bcc-Zeile einer E-Mail: Dein Agent bekommt eine Kopie des Meetings.
 
@@ -68,9 +68,21 @@ npx skills add bccyouragent/bcc
 
 </details>
 
-## Du nimmst auf. Dein Agent macht den Rest.
+## Warum bcc
 
-bcc ist ein Harness für deinen Agenten. Er liest das Meeting, fragt nach, was er nicht verstanden hat, und merkt sich deine Antwort.
+**Du warst im Meeting. Dein Agent nicht.**
+
+Dein Agent schreibt den Code, legt die Tickets an und entwirft die Antwort. Das Meeting, in dem diese Arbeit entschieden wurde, erreicht ihn nie. Also erzählst du es aus dem Gedächtnis nach oder fügst eine Zusammenfassung ein, der das Entscheidende fehlt.
+
+bcc ist die Blindkopie einer E-Mail, nur für den Raum. Dein Agent bekommt seine eigene Kopie von dem, was gesagt wurde, und du nimmst nur auf.
+
+| | |
+|---|---|
+| **Du nimmst auf. Dein Agent macht den Rest.** | bcc ist ein Harness für deinen Agenten. Er liest das Meeting, fragt nach, was er nicht verstanden hat, und merkt sich deine Antwort. |
+| **Je mehr du aufnimmst, desto mehr versteht es.** | Dein Agent fragt einmal nach einer Stimme oder einem Wort. bcc behält deine Antwort auf deinem Mac und liegt beim nächsten Meeting von selbst richtig. |
+| **Zusammenfassungen verlieren genau den Teil, den du brauchst.** | Weil in der Zusammenfassung die Bedeutung verloren geht. Dein Agent hat den Kontext, der einem allgemeinen Zusammenfasser fehlt, also liest er das ganze Transkript und antwortet bezogen auf deine tatsächliche Arbeit. |
+
+## Du nimmst auf. Dein Agent macht den Rest.
 
 1. **Du nimmst auf.** Ein Kurzbefehl, standardmäßig ⌃⌥R. bcc schreibt jedes Wort auf deinem Mac mit, in 100 Sprachen, und trennt die Stimmen.
 2. **Dein Agent liest es.** Ein verbundener Agent erfährt in seiner nächsten Nachricht vom neuen Transkript und liest es mit dem, was er über deine Arbeit schon weiß.
@@ -88,16 +100,13 @@ flowchart LR
     F -. "bcc name · bcc person · bcc word" .-> B
 ```
 
-## Highlights
+## Im Kern ist bcc ein Skill. Die App ist nur das Mikrofon.
 
-| | |
-|---|---|
-| **Ein Kürzel zum Aufnehmen** | Drück ⌃⌥R in jeder App. Drück es noch einmal, wenn das Meeting endet. Nimm die Tasten, die dir gefallen. |
-| **Auf deinem Mac transkribiert** | Die Transkription läuft lokal auf Apple Silicon, in 100 Sprachen. Audio und Text bleiben in einem Ordner, der dir gehört. |
-| **Weiß, wer was gesagt hat** | Stimmen werden automatisch getrennt. Benenne einen Sprecher einmal, und bcc erkennt ihn beim nächsten Mal. |
-| **Dein Agent hat es schon** | Claude Code und Codex erfahren in ihrer nächsten Nachricht vom neuen Transkript. Nichts einzufügen. Nichts zu tippen. |
-| **Eine Stimme einmal benennen** | bcc trennt Sprecher von selbst. Gib einem einen Namen, und es kennt diese Stimme in jedem späteren Meeting. |
-| **Ein Wort einmal korrigieren** | Produktnamen, Personen, Team-Jargon. Korrigiere eines, und bcc schreibt es von da an richtig. Dein Agent kann es ihm auch beibringen. |
+Was du in deinen Agenten installierst, ist eine Seite Open-Source-Markdown: wie man ein Meeting liest, was man nachfragt und wo die Antwort gespeichert wird. Die Mac-App nimmt auf und transkribiert, damit der Skill etwas zu lesen hat.
+
+- **Ein offener Skill.** MIT-lizenziert und kurz genug zum Lesen. Ändere, wie dein Agent ein Meeting liest, indem du eine Textdatei bearbeitest.
+- **Einfache Dateien.** Transkripte sind Markdown in `~/Meetings`. Namen, Notizen und Wörter sind Dateien in `~/.config/bcc`. Dein Agent kann alles über die Kommandozeile erledigen.
+- **Auf deinem Mac.** Aufnahme, Transkription und Stimmen laufen lokal. Kein Konto, keine Nutzungsdaten, kostenlos.
 
 ## Was dein Agent bekommt
 
@@ -163,7 +172,7 @@ bcc stop [--no-wait]            stop, transcribe, print the transcript path
 bcc list [--limit N] [--json]   recordings, newest first
 bcc show [id|latest]            print a transcript
 bcc path [id|latest]            print a recording folder
-bcc transcribe <audio file> [--language xx] [--speakers N]
+bcc transcribe <audio file> [--language xx] [--speakers N] [--whisper]
 bcc name <id|latest> <speaker number> <name>    name a voice; bcc recognizes it next time
 bcc title <id|latest> <title>   rename a recording
 bcc word "<term>"               teach a word bcc keeps getting wrong
@@ -175,6 +184,7 @@ bcc connect|disconnect claude|codex
 bcc notify                      which agent sessions hear about a new transcript
 bcc notify [claude|codex] all   every session (the default)
 bcc notify [claude|codex] add|remove <folder>   only sessions opened in the folders you add
+bcc quit [--force]              quit the app (refuses while recording unless --force)
 ```
 
 ## Wo was liegt

@@ -35,7 +35,7 @@
 
 </div>
 
-bcc 錄下會議，在你的 Mac 上轉寫，把每一句話都交給你的代理。中間沒有摘要。
+一個快捷鍵開始錄音。你的代理讀完每一句話，問清楚沒聽懂的地方，下一次會議理解得更好。
 
 一個 Mac 選單列 App，錄下會議、在本機轉寫並區分發言人；再加一個小小的開源技能，讓你的代理讀結果、問清楚沒聽懂的地方並儲存你的回答。就像電子郵件裡的密件副本（bcc），你的代理會收到一份會議的副本。
 
@@ -68,9 +68,21 @@ npx skills add bccyouragent/bcc
 
 </details>
 
-## 你只管錄音。 其餘的交給代理。
+## 為什麼做 bcc
 
-bcc 是幫代理裝上的一套工具。代理讀會議內容，問清楚它沒聽懂的地方，並記住你的回答。
+**你在會議上。 你的代理不在。**
+
+代理替你寫程式、開工單、起草回覆。可是決定這些工作的那場會議，它從沒聽到。於是你只能憑記憶再講一遍，或者貼一份漏掉重點的摘要。
+
+bcc 把電子郵件的密件副本（bcc）搬進了會議室。代理自己收到一份會議原話，你只要錄音。
+
+| | |
+|---|---|
+| **你只管錄音。 其餘的交給代理。** | bcc 是幫代理裝上的一套工具。代理讀會議內容，問清楚它沒聽懂的地方，並記住你的回答。 |
+| **錄得越多， 聽得越懂。** | 代理只問一次某個聲音或某個詞。bcc 把你的回答留在 Mac 上，下一次會議自己就能寫對。 |
+| **摘要漏掉的，正是你需要的那部分。** | 因為意思正是在摘要裡流失的。你的代理擁有通用摘要工具沒有的脈絡，所以它讀完整的轉寫，並結合你的實際工作來回答。 |
+
+## 你只管錄音。 其餘的交給代理。
 
 1. **你來錄音.** 按一次快速鍵（預設 ⌃⌥R）。bcc 在你的 Mac 上逐字轉寫，並區分不同的聲音，支援 100 種語言。
 2. **代理來讀.** 已連接的代理會在下一則訊息裡得知有新的逐字稿，並結合它對你工作的了解來讀。
@@ -88,16 +100,13 @@ flowchart LR
     F -. "bcc name · bcc person · bcc word" .-> B
 ```
 
-## 特色
+## bcc 的本體是一個技能。 App 只是麥克風。
 
-| | |
-|---|---|
-| **一個快捷鍵開始錄音** | 在任何 App 裡按 ⌃⌥R。會議結束再按一次。按鍵可以隨意更換。 |
-| **在你的 Mac 上轉寫** | 轉寫直接在 Apple 晶片上執行，支援 100 種語言。音訊和文字都留在你自己的檔案夾裡。 |
-| **知道誰說了什麼** | 自動區分不同的聲音。為發言人命名一次，下次 bcc 就認得出來。 |
-| **你的代理已經拿到了** | Claude Code 和 Codex 會在下一則訊息裡得知有新的轉寫。不用貼上，也不用輸入。 |
-| **聲音只需命名一次** | bcc 會自己區分發言人。為其中一位取個名字，之後的每場會議它都認得這個聲音。 |
-| **詞語只需改一次** | 產品名、人名、團隊裡的行話。更正一次，bcc 之後都會寫對。你的代理也可以教它。 |
+裝進代理的，是一頁開源的 Markdown：怎麼讀會議、該問什麼、答案存到哪裡。Mac App 負責錄音和轉寫，讓這個技能有內容可讀。
+
+- **開放的技能.** MIT 授權，短到可以讀完。改一個文字檔，就能改變代理讀會議的方式。
+- **普通檔案.** 轉寫稿是 `~/Meetings` 裡的 Markdown。名字、備註和詞彙是 `~/.config/bcc` 裡的檔案。代理用命令列就能完成所有操作。
+- **在你的 Mac 上.** 錄音、轉寫和聲音辨識都在本機執行。不用帳號，不收集使用資料，免費。
 
 ## 代理拿到的是什麼
 
@@ -163,7 +172,7 @@ bcc stop [--no-wait]            stop, transcribe, print the transcript path
 bcc list [--limit N] [--json]   recordings, newest first
 bcc show [id|latest]            print a transcript
 bcc path [id|latest]            print a recording folder
-bcc transcribe <audio file> [--language xx] [--speakers N]
+bcc transcribe <audio file> [--language xx] [--speakers N] [--whisper]
 bcc name <id|latest> <speaker number> <name>    name a voice; bcc recognizes it next time
 bcc title <id|latest> <title>   rename a recording
 bcc word "<term>"               teach a word bcc keeps getting wrong
@@ -175,6 +184,7 @@ bcc connect|disconnect claude|codex
 bcc notify                      which agent sessions hear about a new transcript
 bcc notify [claude|codex] all   every session (the default)
 bcc notify [claude|codex] add|remove <folder>   only sessions opened in the folders you add
+bcc quit [--force]              quit the app (refuses while recording unless --force)
 ```
 
 ## 東西放在哪裡

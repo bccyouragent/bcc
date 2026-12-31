@@ -35,7 +35,7 @@
 
 </div>
 
-bcc は会議を録音し、Mac の中で書き起こして、話された言葉をすべてエージェントに渡します。途中に要約は入りません。
+ショートカットひとつで録音。エージェントがすべての言葉を読み、聞き取れなかったことを尋ね、次の会議をもっとよく理解します。
 
 会議を録音し、Mac 上で書き起こして話者を分けるメニューバーアプリと、エージェントにその結果を読ませ、分からなかったことを尋ねさせ、答えを保存させる小さなオープンソースのスキルです。メールの bcc のように、エージェントが会議の写しを受け取ります。
 
@@ -68,9 +68,21 @@ npx skills add bccyouragent/bcc
 
 </details>
 
-## 録音するだけ。 あとはエージェントがやります。
+## なぜ bcc か
 
-bcc はエージェントのためのハーネスです。エージェントが会議を読み、聞き取れなかったことを尋ね、答えを覚えます。
+**あなたは会議にいました。 エージェントはいませんでした。**
+
+エージェントはコードを書き、チケットを作り、返信を下書きします。でも、その仕事が決まった会議はエージェントに届きません。だから記憶を頼りに説明し直すか、肝心なところが抜けた要約を貼り付けることになります。
+
+bcc は、メールの bcc を会議室に持ち込んだものです。エージェントが会話の写しを自分で受け取り、あなたは録音するだけです。
+
+| | |
+|---|---|
+| **録音するだけ。 あとはエージェントがやります。** | bcc はエージェントのためのハーネスです。エージェントが会議を読み、聞き取れなかったことを尋ね、答えを覚えます。 |
+| **録音すればするほど、 よく聞き取れるようになります。** | エージェントが声や言葉について一度だけ尋ねます。bcc は答えを Mac に残し、次の会議からは自分で正しく書きます。 |
+| **要約は、必要だった部分を落とします。** | 意味が失われるのは要約だからです。あなたのエージェントは汎用の要約ツールにない文脈を持っているので、全文を読み、実際の仕事に即して答えます。 |
+
+## 録音するだけ。 あとはエージェントがやります。
 
 1. **録音する.** ショートカット1回(初期設定は ⌃⌥R)。bcc が Mac 上ですべての発言を書き起こし、声を分けます。100言語に対応。
 2. **エージェントが読む.** 接続したエージェントは次のメッセージで新しい文字起こしに気づき、あなたの仕事についてすでに知っていることと合わせて読みます。
@@ -88,16 +100,13 @@ flowchart LR
     F -. "bcc name · bcc person · bcc word" .-> B
 ```
 
-## 特長
+## bcc の本体はスキルです。 アプリはマイクにすぎません。
 
-| | |
-|---|---|
-| **ショートカットひとつで録音** | どのアプリからでも ⌃⌥R を押します。会議が終わったらもう一度。キーは好きなものに変えられます。 |
-| **Mac の中で書き起こし** | 書き起こしは Apple シリコン上でそのまま動きます。100 言語に対応し、音声とテキストは自分のフォルダに残ります。 |
-| **誰が話したかがわかる** | 声を自動で分けます。話者に一度名前を付ければ、次からは bcc が聞き分けます。 |
-| **エージェントはもう持っている** | Claude Code と Codex は、次のメッセージで新しい書き起こしに気づきます。貼り付けも入力もいりません。 |
-| **声の名前は一度だけ** | 話者は bcc が自動で分けます。ひとりに名前を付ければ、その後のすべての会議でその声を聞き分けます。 |
-| **言葉の修正も一度だけ** | 製品名、人名、チームだけの言い回し。ひとつ直せば、それ以降は正しく書きます。エージェントが教えることもできます。 |
+エージェントに入れるのは、公開された Markdown 1枚です。会議の読み方、何を尋ねるか、答えをどこに保存するかが書いてあります。Mac アプリは、そのスキルが読む書き起こしを作ります。
+
+- **オープンなスキル.** MIT ライセンスで、読み切れる長さです。テキストファイルを1つ直せば、エージェントの会議の読み方が変わります。
+- **普通のファイル.** 書き起こしは `~/Meetings` の Markdown です。名前、メモ、単語は `~/.config/bcc` のファイルです。エージェントはコマンドラインですべて操作できます。
+- **あなたの Mac の中で.** 録音、書き起こし、話者の区別はすべて Mac 上で動きます。アカウントは不要で、利用データも集めません。無料です。
 
 ## エージェントが受け取るもの
 
@@ -163,7 +172,7 @@ bcc stop [--no-wait]            stop, transcribe, print the transcript path
 bcc list [--limit N] [--json]   recordings, newest first
 bcc show [id|latest]            print a transcript
 bcc path [id|latest]            print a recording folder
-bcc transcribe <audio file> [--language xx] [--speakers N]
+bcc transcribe <audio file> [--language xx] [--speakers N] [--whisper]
 bcc name <id|latest> <speaker number> <name>    name a voice; bcc recognizes it next time
 bcc title <id|latest> <title>   rename a recording
 bcc word "<term>"               teach a word bcc keeps getting wrong
@@ -175,6 +184,7 @@ bcc connect|disconnect claude|codex
 bcc notify                      which agent sessions hear about a new transcript
 bcc notify [claude|codex] all   every session (the default)
 bcc notify [claude|codex] add|remove <folder>   only sessions opened in the folders you add
+bcc quit [--force]              quit the app (refuses while recording unless --force)
 ```
 
 ## 保存場所
