@@ -3,7 +3,7 @@
 Follow these steps for the user. Say what you are about to change before each step that changes something.
 
 1. Check the Mac. bcc needs Apple Silicon (`uname -m` prints `arm64`) and macOS 14 or later (`sw_vers -productVersion`). If either fails, say so and stop.
-2. Find the app: `mdfind "kMDItemCFBundleIdentifier == 'com.bccyouragent.bcc'"`. If nothing comes back, ask the user to download bcc from https://bccyouragent.com, move it to Applications and open it once. The app asks for the microphone itself; you cannot grant that for them. Wait until they say it is open.
+2. Find the app: `mdfind "kMDItemCFBundleIdentifier == 'com.bccyouragent.bcc'"`. If nothing comes back, ask the user to download bcc from https://github.com/bccyouragent/bcc/releases/latest, move it to Applications and open it once. The app asks for the microphone itself; you cannot grant that for them. Wait until they say it is open.
 3. Install this skill for the agents the user has:
    - `npx skills add bccyouragent/bcc`, or
    - by hand: `git clone https://github.com/bccyouragent/bcc ~/.bcc-skill`, then `ln -s ~/.bcc-skill/skills/bcc ~/.claude/skills/bcc` for Claude Code and `ln -s ~/.bcc-skill/skills/bcc ~/.codex/skills/bcc` for Codex. Skip an agent whose folder does not exist.

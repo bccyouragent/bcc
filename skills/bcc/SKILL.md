@@ -7,7 +7,7 @@ description: Read a meeting recorded with bcc and say what was decided, what is 
 
 bcc records meetings on this Mac and writes each one to `~/Meetings/<id title>/transcript.md`. A transcript is what was said, not a summary. You are the one who interprets it, with what you already know about the user's work.
 
-The command is `/Applications/bcc.app/Contents/MacOS/bcc`, called `bcc` below. If it is not there, find the app with `mdfind "kMDItemCFBundleIdentifier == 'com.bccyouragent.bcc'"` and use `Contents/MacOS/bcc` inside it. If bcc is not installed, point the user to https://bccyouragent.com and stop.
+The command is `/Applications/bcc.app/Contents/MacOS/bcc`, called `bcc` below. If it is not there, find the app with `mdfind "kMDItemCFBundleIdentifier == 'com.bccyouragent.bcc'"` and use `Contents/MacOS/bcc` inside it. If bcc is not installed, point the user to https://github.com/bccyouragent/bcc/releases/latest and stop.
 
 Answer in the language the user writes in, whatever language the meeting was in.
 

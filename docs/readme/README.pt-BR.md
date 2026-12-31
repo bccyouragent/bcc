@@ -5,8 +5,7 @@
 **Quando a reunião termina, seu agente já sabe.**
 
 <p>
-  <a href="https://bccyouragent.com"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Baixar grátis" /></a>
-  <a href="https://bccyouragent.com"><img src="https://img.shields.io/badge/Website-bccyouragent.com-E5503A?style=for-the-badge" alt="bccyouragent.com" /></a>
+  <a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Baixar grátis" /></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge" alt="MIT" /></a>
 </p>
 
@@ -53,7 +52,7 @@ Escolha o que for melhor para você.
 
 **1.1 Baixe o app**
 
-<a href="https://bccyouragent.com"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Baixar grátis" /></a>
+<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Baixar grátis" /></a>
 
 Ao abrir, a configuração pergunta três coisas: o microfone, o seu idioma e se deve avisar seus agentes. Termina com uma gravação de verdade, para você ver o ciclo completo uma vez.
 

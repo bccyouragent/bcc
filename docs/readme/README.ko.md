@@ -5,8 +5,7 @@
 **회의가 끝나면, 에이전트는 이미 알고 있어요.**
 
 <p>
-  <a href="https://bccyouragent.com"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="무료로 내려받기" /></a>
-  <a href="https://bccyouragent.com"><img src="https://img.shields.io/badge/Website-bccyouragent.com-E5503A?style=for-the-badge" alt="bccyouragent.com" /></a>
+  <a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="무료로 내려받기" /></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge" alt="MIT" /></a>
 </p>
 
@@ -53,7 +52,7 @@ bcc가 회의를 녹음하고, Mac에서 받아써서, 오간 말을 전부 에�
 
 **1.1 앱 내려받기**
 
-<a href="https://bccyouragent.com"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="무료로 내려받기" /></a>
+<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="무료로 내려받기" /></a>
 
 앱을 열면 세 가지를 물어요. 마이크, 말하는 언어, 에이전트에게 알릴지. 마지막에 실제로 한 번 녹음해서 전체 흐름을 한 번 보고 끝나요.
 
