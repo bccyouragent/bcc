@@ -41,6 +41,10 @@ O bcc grava a sala, transcreve no seu Mac e entrega ao seu agente cada palavra. 
 
 Um app de barra de menus para Mac que grava uma reunião, transcreve na sua máquina e separa os falantes, mais uma pequena skill de código aberto que ensina seu agente a ler o resultado. Como a cópia oculta (bcc) de um e-mail, seu agente recebe discretamente uma cópia do que foi dito.
 
+<div align="center">
+<img src="../../docs/assets/demo.gif" alt="bcc" width="100%" />
+</div>
+
 ## Início rápido
 
 ### 1. Instalar

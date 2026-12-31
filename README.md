@@ -41,6 +41,10 @@ bcc records the room, transcribes it on your Mac, and hands your agent every wor
 
 A Mac menu bar app that records a meeting, transcribes it on your machine and separates the speakers, plus a small open-source skill that teaches your agent to read the result. Like the bcc line on an email, your agent quietly gets a copy of what people said.
 
+<div align="center">
+<img src="docs/assets/demo.gif" alt="bcc" width="100%" />
+</div>
+
 ## Quick start
 
 ### 1. Install

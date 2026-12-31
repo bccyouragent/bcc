@@ -41,6 +41,10 @@ bcc enregistre la pièce, transcrit sur votre Mac et remet chaque mot à votre a
 
 Une app de barre des menus pour Mac qui enregistre une réunion, la transcrit sur votre machine et sépare les intervenants, plus une petite skill open source qui apprend à votre agent à lire le résultat. Comme la copie cachée (bcc) d’un e-mail, votre agent reçoit discrètement une copie de ce qui s’est dit.
 
+<div align="center">
+<img src="../../docs/assets/demo.gif" alt="bcc" width="100%" />
+</div>
+
 ## Démarrage rapide
 
 ### 1. Installer

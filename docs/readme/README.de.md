@@ -41,6 +41,10 @@ bcc nimmt den Raum auf, transkribiert auf deinem Mac und gibt deinem Agenten jed
 
 Eine Menüleisten-App für den Mac, die ein Meeting aufnimmt, es auf deinem Rechner transkribiert und die Sprecher trennt, dazu ein kleiner Open-Source-Skill, der deinem Agenten beibringt, das Ergebnis zu lesen. Wie die Blindkopie (bcc) einer E-Mail bekommt dein Agent still eine Kopie dessen, was gesagt wurde.
 
+<div align="center">
+<img src="../../docs/assets/demo.gif" alt="bcc" width="100%" />
+</div>
+
 ## Schnellstart
 
 ### 1. Installieren
