@@ -81,10 +81,6 @@ Read skills/bcc/references/install.md and follow the steps.
 
 Claude Code 和 Codex 會在下一則訊息裡得知有新的轉寫。不用貼上，也不用輸入。
 
-```text
-/bcc
-```
-
 它會讀完逐字稿，告訴你決定了什麼、還有什麼沒決定、誰做什麼，每一項都附上會議中的時間。
 
 ## 特色

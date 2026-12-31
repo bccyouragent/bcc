@@ -81,10 +81,6 @@ Pressione ⌃⌥R em qualquer app. Pressione de novo quando a reunião acabar. U
 
 Claude Code e Codex ficam sabendo da nova transcrição na mensagem seguinte. Nada para colar. Nada para digitar.
 
-```text
-/bcc
-```
-
 Ele lê a transcrição e diz o que foi decidido, o que está em aberto e quem faz o quê, com o horário de cada ponto.
 
 ## Destaques

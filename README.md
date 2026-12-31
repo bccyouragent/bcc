@@ -81,10 +81,6 @@ Press ⌃⌥R from any app. Press it again when the meeting ends. Use any keys y
 
 Claude Code and Codex hear about a new transcript in their next message. Nothing to paste. Nothing to type.
 
-```text
-/bcc
-```
-
 It reads the transcript and tells you what was decided, what is open and who does what, with the time of each point.
 
 ## Highlights

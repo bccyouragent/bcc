@@ -81,10 +81,6 @@ Read skills/bcc/references/install.md and follow the steps.
 
 Claude Code と Codex は、次のメッセージで新しい書き起こしに気づきます。貼り付けも入力もいりません。
 
-```text
-/bcc
-```
-
 文字起こしを読んで、何が決まったか、何が未決か、誰が何をするかを、会議内の時刻つきで答えます。
 
 ## 特長

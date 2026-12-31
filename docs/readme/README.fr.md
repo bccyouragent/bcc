@@ -81,10 +81,6 @@ Appuyez sur ⌃⌥R depuis n’importe quelle app. Appuyez de nouveau à la fin 
 
 Claude Code et Codex apprennent l’existence d’une nouvelle transcription dans leur message suivant. Rien à coller. Rien à taper.
 
-```text
-/bcc
-```
-
 Il lit la transcription et vous dit ce qui a été décidé, ce qui reste ouvert et qui fait quoi, avec l’heure de chaque point.
 
 ## Points forts

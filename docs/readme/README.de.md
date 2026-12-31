@@ -81,10 +81,6 @@ Drück ⌃⌥R in jeder App. Drück es noch einmal, wenn das Meeting endet. Nimm
 
 Claude Code und Codex erfahren in ihrer nächsten Nachricht vom neuen Transkript. Nichts einzufügen. Nichts zu tippen.
 
-```text
-/bcc
-```
-
 Er liest das Transkript und sagt dir, was entschieden wurde, was offen ist und wer was macht, mit der Zeit jedes Punkts.
 
 ## Highlights

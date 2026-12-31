@@ -81,10 +81,6 @@ Pulsa ⌃⌥R desde cualquier app. Vuelve a pulsarlo cuando termine la reunión.
 
 Claude Code y Codex se enteran de la nueva transcripción en su siguiente mensaje. Nada que pegar. Nada que escribir.
 
-```text
-/bcc
-```
-
 Lee la transcripción y te dice qué se decidió, qué queda abierto y quién hace qué, con la hora de cada punto.
 
 ## Lo más destacado

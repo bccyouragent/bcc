@@ -81,10 +81,6 @@ Read skills/bcc/references/install.md and follow the steps.
 
 Claude Code와 Codex가 다음 메시지에서 새 녹취를 알아채요. 붙여 넣을 것도, 입력할 것도 없어요.
 
-```text
-/bcc
-```
-
 녹취를 읽고 무엇이 정해졌는지, 무엇이 아직 열려 있는지, 누가 무엇을 하는지를 회의 시각과 함께 알려 줘요.
 
 ## 특징
