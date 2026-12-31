@@ -252,3 +252,5 @@ This repository holds the `/bcc` skill, the install guide and these READMEs. Fix
 ## License
 
 [MIT](LICENSE) for everything in this repository. The Mac app is free to use, and its source is not public.
+
+tinyasr (Apache-2.0) · SpeakerKit Core ML (CC BY 4.0) · WhisperKit (MIT) · Sparkle (MIT): [THIRD-PARTY.txt](THIRD-PARTY.txt)

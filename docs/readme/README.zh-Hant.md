@@ -252,3 +252,5 @@ Claude Code 和 Codex 開箱即用，在 Orca 和 Herdr 裡也一樣。bcc 還�
 ## 授權
 
 本儲存庫的所有內容採用 [MIT](../../LICENSE) 授權。Mac App 可免費使用，原始碼不公開。
+
+tinyasr (Apache-2.0) · SpeakerKit Core ML (CC BY 4.0) · WhisperKit (MIT) · Sparkle (MIT): [THIRD-PARTY.txt](../../THIRD-PARTY.txt)

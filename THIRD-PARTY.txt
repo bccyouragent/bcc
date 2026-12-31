@@ -1,0 +1,21 @@
+bcc includes or downloads the following work by others.
+
+tinyasr (speech recognition engine and models)
+  https://github.com/dkaraush/tinyasr
+  Apache License 2.0. The full text is in tinyasr-LICENSE.txt next to this file.
+  Models were trained primarily on YODAS v3 (ESPnet, CC BY 3.0). Voice activity detection uses Silero VAD (MIT).
+  bcc downloads the model for your language from a copy kept at
+  https://github.com/bccyouragent/bcc/releases (unchanged files from the tinyasr repository).
+
+SpeakerKit Core ML models (speaker separation), included in this app unchanged
+  https://huggingface.co/argmaxinc/speakerkit-coreml
+  Creative Commons Attribution 4.0 (CC BY 4.0), by Argmax, Inc.
+  Built on pyannote (https://github.com/pyannote/pyannote-audio) and WeSpeaker (https://github.com/wenet-e2e/wespeaker).
+
+WhisperKit and SpeakerKit (Swift frameworks)
+  https://github.com/argmaxinc/WhisperKit
+  MIT License, Argmax, Inc. Whisper models are by OpenAI (MIT) and are downloaded only for languages tinyasr does not cover.
+
+Sparkle (updates)
+  https://sparkle-project.org
+  MIT License.

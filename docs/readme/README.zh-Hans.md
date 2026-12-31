@@ -252,3 +252,5 @@ Claude Code 和 Codex 开箱即用，在 Orca 和 Herdr 里也一样。bcc 还�
 ## 许可证
 
 本仓库的所有内容采用 [MIT](../../LICENSE) 许可证。Mac 应用可免费使用，源代码不公开。
+
+tinyasr (Apache-2.0) · SpeakerKit Core ML (CC BY 4.0) · WhisperKit (MIT) · Sparkle (MIT): [THIRD-PARTY.txt](../../THIRD-PARTY.txt)

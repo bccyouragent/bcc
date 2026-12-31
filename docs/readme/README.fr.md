@@ -252,3 +252,5 @@ Ce dépôt contient la skill `/bcc`, le guide d’installation et ces README. Le
 ## Licence
 
 [MIT](../../LICENSE) pour tout ce que contient ce dépôt. L’app Mac est gratuite et son code source n’est pas public.
+
+tinyasr (Apache-2.0) · SpeakerKit Core ML (CC BY 4.0) · WhisperKit (MIT) · Sparkle (MIT): [THIRD-PARTY.txt](../../THIRD-PARTY.txt)

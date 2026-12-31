@@ -252,3 +252,5 @@ Apple シリコン搭載の Mac と macOS 14 以降が必要です。初回設�
 ## ライセンス
 
 このリポジトリのすべては [MIT](../../LICENSE) です。Mac アプリは無料で使えますが、ソースは公開していません。
+
+tinyasr (Apache-2.0) · SpeakerKit Core ML (CC BY 4.0) · WhisperKit (MIT) · Sparkle (MIT): [THIRD-PARTY.txt](../../THIRD-PARTY.txt)

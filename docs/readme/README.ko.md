@@ -252,3 +252,5 @@ Apple Silicon Mac과 macOS 14 이상이 필요해요. 처음 설정할 때 음�
 ## 라이선스
 
 이 저장소의 모든 것은 [MIT](../../LICENSE)예요. Mac 앱은 무료로 쓸 수 있고, 소스는 공개하지 않아요.
+
+tinyasr (Apache-2.0) · SpeakerKit Core ML (CC BY 4.0) · WhisperKit (MIT) · Sparkle (MIT): [THIRD-PARTY.txt](../../THIRD-PARTY.txt)
