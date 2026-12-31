@@ -80,7 +80,7 @@ bcc is a harness for your agent. It reads the meeting, asks what it could not ma
 
 ```mermaid
 flowchart LR
-    A["⌃⌥R<br/>record"] --> B["Whisper<br/>on your Mac"]
+    A["⌃⌥R<br/>record"] --> B["bcc<br/>on your Mac"]
     B --> C["Speakers<br/>separated, named"]
     C --> D["transcript.md<br/>in ~/Meetings"]
     D --> E["One line<br/>in your next message"]
@@ -93,7 +93,7 @@ flowchart LR
 | | |
 |---|---|
 | **One shortcut to record** | Press ⌃⌥R from any app. Press it again when the meeting ends. Use any keys you like. |
-| **Transcribed on your Mac** | Whisper runs locally on Apple Silicon, in 100 languages. Audio and text stay in a folder you own. |
+| **Transcribed on your Mac** | Transcription runs locally on Apple Silicon, in 100 languages. Audio and text stay in a folder you own. |
 | **Knows who said what** | Voices are separated automatically. Name a speaker once and bcc recognizes them next time. |
 | **Your agent already has it** | Claude Code and Codex hear about a new transcript in their next message. Nothing to paste. Nothing to type. |
 | **Name a voice once** | bcc separates speakers by itself. Put a name on one, and it knows that voice in every meeting after. |
@@ -220,7 +220,7 @@ Your agent asks you about the speakers and words it could not make out. Answer o
 <details>
 <summary><b>What do I need to run it?</b></summary>
 
-A Mac with Apple Silicon and macOS 14 or later. First setup downloads about 1.5 GB of speech models.
+A Mac with Apple Silicon and macOS 14 or later. First setup downloads a speech model of about 50 MB.
 </details>
 
 <details>

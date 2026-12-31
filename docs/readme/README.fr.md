@@ -80,7 +80,7 @@ bcc est un harnais pour votre agent. Il lit la réunion, demande ce qu’il n’
 
 ```mermaid
 flowchart LR
-    A["⌃⌥R<br/>enregistrer"] --> B["Whisper<br/>sur votre Mac"]
+    A["⌃⌥R<br/>enregistrer"] --> B["bcc<br/>sur votre Mac"]
     B --> C["Intervenants<br/>séparés et nommés"]
     C --> D["transcript.md<br/>dans ~/Meetings"]
     D --> E["Une ligne<br/>dans votre prochain message"]
@@ -93,7 +93,7 @@ flowchart LR
 | | |
 |---|---|
 | **Un raccourci pour enregistrer** | Appuyez sur ⌃⌥R depuis n’importe quelle app. Appuyez de nouveau à la fin de la réunion. Choisissez les touches que vous voulez. |
-| **Transcrit sur votre Mac** | Whisper tourne en local sur puce Apple, en 100 langues. L’audio et le texte restent dans un dossier qui vous appartient. |
+| **Transcrit sur votre Mac** | La transcription tourne en local sur puce Apple, en 100 langues. L’audio et le texte restent dans un dossier qui vous appartient. |
 | **Sait qui a dit quoi** | Les voix sont séparées automatiquement. Nommez un intervenant une fois et bcc le reconnaît la fois suivante. |
 | **Votre agent l’a déjà** | Claude Code et Codex apprennent l’existence d’une nouvelle transcription dans leur message suivant. Rien à coller. Rien à taper. |
 | **Nommez une voix une fois** | bcc sépare les intervenants tout seul. Mettez un nom sur l’un d’eux, et il reconnaît cette voix dans toutes les réunions suivantes. |
@@ -220,7 +220,7 @@ Votre agent vous interroge sur les intervenants et les mots qu’il n’a pas co
 <details>
 <summary><b>Que faut-il pour l’utiliser ?</b></summary>
 
-Un Mac avec puce Apple et macOS 14 ou ultérieur. La première configuration télécharge environ 1,5 Go de modèles vocaux.
+Un Mac avec puce Apple et macOS 14 ou ultérieur. La première configuration télécharge un modèle vocal d’environ 50 Mo.
 </details>
 
 <details>

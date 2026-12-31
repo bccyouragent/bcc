@@ -80,7 +80,7 @@ O bcc é um harness para o seu agente. Ele lê a reunião, pergunta o que não e
 
 ```mermaid
 flowchart LR
-    A["⌃⌥R<br/>gravar"] --> B["Whisper<br/>no seu Mac"]
+    A["⌃⌥R<br/>gravar"] --> B["bcc<br/>no seu Mac"]
     B --> C["Falantes<br/>separados e nomeados"]
     C --> D["transcript.md<br/>em ~/Meetings"]
     D --> E["Uma linha<br/>na sua próxima mensagem"]
@@ -93,7 +93,7 @@ flowchart LR
 | | |
 |---|---|
 | **Um atalho para gravar** | Pressione ⌃⌥R em qualquer app. Pressione de novo quando a reunião acabar. Use as teclas que quiser. |
-| **Transcrito no seu Mac** | O Whisper roda localmente no Apple Silicon, em 100 idiomas. Áudio e texto ficam em uma pasta sua. |
+| **Transcrito no seu Mac** | A transcrição roda localmente no Apple Silicon, em 100 idiomas. Áudio e texto ficam em uma pasta sua. |
 | **Sabe quem disse o quê** | As vozes são separadas automaticamente. Dê nome a um falante uma vez e o bcc o reconhece na próxima. |
 | **Seu agente já tem** | Claude Code e Codex ficam sabendo da nova transcrição na mensagem seguinte. Nada para colar. Nada para digitar. |
 | **Dê nome a uma voz uma vez** | O bcc separa os falantes sozinho. Dê nome a um deles e ele reconhece essa voz em todas as reuniões seguintes. |
@@ -220,7 +220,7 @@ Seu agente pergunta sobre os falantes e as palavras que não entendeu. Responda 
 <details>
 <summary><b>O que preciso para usar?</b></summary>
 
-Um Mac com Apple Silicon e macOS 14 ou posterior. A primeira configuração baixa cerca de 1,5 GB de modelos de voz.
+Um Mac com Apple Silicon e macOS 14 ou posterior. A primeira configuração baixa um modelo de voz de cerca de 50 MB.
 </details>
 
 <details>

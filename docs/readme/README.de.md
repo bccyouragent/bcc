@@ -80,7 +80,7 @@ bcc ist ein Harness für deinen Agenten. Er liest das Meeting, fragt nach, was e
 
 ```mermaid
 flowchart LR
-    A["⌃⌥R<br/>aufnehmen"] --> B["Whisper<br/>auf deinem Mac"]
+    A["⌃⌥R<br/>aufnehmen"] --> B["bcc<br/>auf deinem Mac"]
     B --> C["Sprecher<br/>getrennt und benannt"]
     C --> D["transcript.md<br/>in ~/Meetings"]
     D --> E["Eine Zeile<br/>in deiner nächsten Nachricht"]
@@ -93,7 +93,7 @@ flowchart LR
 | | |
 |---|---|
 | **Ein Kürzel zum Aufnehmen** | Drück ⌃⌥R in jeder App. Drück es noch einmal, wenn das Meeting endet. Nimm die Tasten, die dir gefallen. |
-| **Auf deinem Mac transkribiert** | Whisper läuft lokal auf Apple Silicon, in 100 Sprachen. Audio und Text bleiben in einem Ordner, der dir gehört. |
+| **Auf deinem Mac transkribiert** | Die Transkription läuft lokal auf Apple Silicon, in 100 Sprachen. Audio und Text bleiben in einem Ordner, der dir gehört. |
 | **Weiß, wer was gesagt hat** | Stimmen werden automatisch getrennt. Benenne einen Sprecher einmal, und bcc erkennt ihn beim nächsten Mal. |
 | **Dein Agent hat es schon** | Claude Code und Codex erfahren in ihrer nächsten Nachricht vom neuen Transkript. Nichts einzufügen. Nichts zu tippen. |
 | **Eine Stimme einmal benennen** | bcc trennt Sprecher von selbst. Gib einem einen Namen, und es kennt diese Stimme in jedem späteren Meeting. |
@@ -220,7 +220,7 @@ Dein Agent fragt dich nach Sprechern und Wörtern, die er nicht verstanden hat. 
 <details>
 <summary><b>Was brauche ich dafür?</b></summary>
 
-Einen Mac mit Apple Silicon und macOS 14 oder neuer. Bei der ersten Einrichtung werden etwa 1,5 GB Sprachmodelle geladen.
+Einen Mac mit Apple Silicon und macOS 14 oder neuer. Bei der ersten Einrichtung wird ein Sprachmodell von etwa 50 MB geladen.
 </details>
 
 <details>
