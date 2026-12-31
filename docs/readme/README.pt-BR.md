@@ -5,7 +5,7 @@
 **Quando a reunião termina, seu agente já sabe.**
 
 <p>
-  <a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Baixar grátis" /></a>
+  <a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Instalar com seu agente" /></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge" alt="MIT" /></a>
 </p>
 
@@ -50,26 +50,26 @@ Um app de barra de menus para Mac que grava uma reunião, transcreve na sua máq
 
 Escolha o que for melhor para você.
 
-**1.1 Baixe o app**
-
-<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Baixar grátis" /></a>
-
-Ao abrir, a configuração pergunta três coisas: o microfone, o seu idioma e se deve avisar seus agentes. Termina com uma gravação de verdade, para você ver o ciclo completo uma vez.
-
-**1.2 Adicione a skill**
-
-```bash
-npx skills add bccyouragent/bcc
-```
-
-**1.3 Ou deixe seu agente configurar**
+**1.1 Ou deixe seu agente configurar**
 
 Cole isto no Claude Code ou no Codex:
 
 ```text
-Set up bcc for me: https://github.com/bccyouragent/bcc
+Install bcc for me: https://github.com/bccyouragent/bcc
 
 Read skills/bcc/references/install.md and follow the steps.
+```
+
+**1.2 Baixe o app**
+
+<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Instalar com seu agente" /></a>
+
+Ao abrir, a configuração pergunta três coisas: o microfone, o seu idioma e se deve avisar seus agentes. Termina com uma gravação de verdade, para você ver o ciclo completo uma vez.
+
+**1.3 Adicione a skill**
+
+```bash
+npx skills add bccyouragent/bcc
 ```
 
 ### 2. Um atalho para gravar

@@ -5,7 +5,7 @@
 **會議一結束， 你的代理已經知道了。**
 
 <p>
-  <a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="免費下載" /></a>
+  <a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="讓代理來安裝" /></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge" alt="MIT" /></a>
 </p>
 
@@ -50,26 +50,26 @@ bcc 錄下會議，在你的 Mac 上轉寫，把每一句話都交給你的代�
 
 選一種順手的方式。
 
-**1.1 下載 App**
-
-<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="免費下載" /></a>
-
-打開後會問三件事：麥克風、你說的語言、要不要告訴你的代理。最後會真的錄一次，讓你把整個流程走一遍。
-
-**1.2 加入技能**
-
-```bash
-npx skills add bccyouragent/bcc
-```
-
-**1.3 或者讓代理來裝**
+**1.1 或者讓代理來裝**
 
 把這段話貼到 Claude Code 或 Codex：
 
 ```text
-Set up bcc for me: https://github.com/bccyouragent/bcc
+Install bcc for me: https://github.com/bccyouragent/bcc
 
 Read skills/bcc/references/install.md and follow the steps.
+```
+
+**1.2 下載 App**
+
+<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="讓代理來安裝" /></a>
+
+打開後會問三件事：麥克風、你說的語言、要不要告訴你的代理。最後會真的錄一次，讓你把整個流程走一遍。
+
+**1.3 加入技能**
+
+```bash
+npx skills add bccyouragent/bcc
 ```
 
 ### 2. 一個快捷鍵開始錄音

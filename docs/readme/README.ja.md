@@ -5,7 +5,7 @@
 **会議が終わったとき、 エージェントはもう知っています。**
 
 <p>
-  <a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="無料でダウンロード" /></a>
+  <a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="エージェントでインストール" /></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge" alt="MIT" /></a>
 </p>
 
@@ -50,26 +50,26 @@ bcc は会議を録音し、Mac の中で書き起こして、話された言葉
 
 やりやすい方法を1つ選んでください。
 
-**1.1 アプリをダウンロード**
-
-<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="無料でダウンロード" /></a>
-
-開くと3つ聞かれます。マイク、話す言語、エージェントに知らせるかどうか。最後に実際に一度録音して、流れを最初から最後まで確かめます。
-
-**1.2 スキルを追加**
-
-```bash
-npx skills add bccyouragent/bcc
-```
-
-**1.3 エージェントに任せる**
+**1.1 エージェントに任せる**
 
 これを Claude Code か Codex に貼り付けてください。
 
 ```text
-Set up bcc for me: https://github.com/bccyouragent/bcc
+Install bcc for me: https://github.com/bccyouragent/bcc
 
 Read skills/bcc/references/install.md and follow the steps.
+```
+
+**1.2 アプリをダウンロード**
+
+<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="エージェントでインストール" /></a>
+
+開くと3つ聞かれます。マイク、話す言語、エージェントに知らせるかどうか。最後に実際に一度録音して、流れを最初から最後まで確かめます。
+
+**1.3 スキルを追加**
+
+```bash
+npx skills add bccyouragent/bcc
 ```
 
 ### 2. ショートカットひとつで録音

@@ -5,7 +5,7 @@
 **회의가 끝나면, 에이전트는 이미 알고 있어요.**
 
 <p>
-  <a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="무료로 내려받기" /></a>
+  <a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="에이전트로 설치하기" /></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge" alt="MIT" /></a>
 </p>
 
@@ -50,26 +50,26 @@ bcc가 회의를 녹음하고, Mac에서 받아써서, 오간 말을 전부 에�
 
 편한 방법 하나를 고르세요.
 
-**1.1 앱 내려받기**
-
-<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="무료로 내려받기" /></a>
-
-앱을 열면 세 가지를 물어요. 마이크, 말하는 언어, 에이전트에게 알릴지. 마지막에 실제로 한 번 녹음해서 전체 흐름을 한 번 보고 끝나요.
-
-**1.2 스킬 넣기**
-
-```bash
-npx skills add bccyouragent/bcc
-```
-
-**1.3 에이전트에게 맡기기**
+**1.1 에이전트에게 맡기기**
 
 Claude Code나 Codex에 이 글을 붙여 넣으세요.
 
 ```text
-Set up bcc for me: https://github.com/bccyouragent/bcc
+Install bcc for me: https://github.com/bccyouragent/bcc
 
 Read skills/bcc/references/install.md and follow the steps.
+```
+
+**1.2 앱 내려받기**
+
+<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="에이전트로 설치하기" /></a>
+
+앱을 열면 세 가지를 물어요. 마이크, 말하는 언어, 에이전트에게 알릴지. 마지막에 실제로 한 번 녹음해서 전체 흐름을 한 번 보고 끝나요.
+
+**1.3 스킬 넣기**
+
+```bash
+npx skills add bccyouragent/bcc
 ```
 
 ### 2. 단축키 하나로 녹음

@@ -5,7 +5,7 @@
 **Wenn das Meeting endet, weiß dein Agent schon Bescheid.**
 
 <p>
-  <a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Kostenlos laden" /></a>
+  <a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Mit deinem Agenten installieren" /></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge" alt="MIT" /></a>
 </p>
 
@@ -50,26 +50,26 @@ Eine Menüleisten-App für den Mac, die ein Meeting aufnimmt, es auf deinem Rech
 
 Nimm, was für dich passt.
 
-**1.1 App herunterladen**
-
-<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Kostenlos laden" /></a>
-
-Beim Öffnen fragt die Einrichtung drei Dinge: das Mikrofon, deine Sprache und ob deine Agenten Bescheid bekommen sollen. Sie endet mit einer echten Aufnahme, damit du den ganzen Ablauf einmal siehst.
-
-**1.2 Skill hinzufügen**
-
-```bash
-npx skills add bccyouragent/bcc
-```
-
-**1.3 Oder lass es deinen Agenten einrichten**
+**1.1 Oder lass es deinen Agenten einrichten**
 
 Füge das in Claude Code oder Codex ein:
 
 ```text
-Set up bcc for me: https://github.com/bccyouragent/bcc
+Install bcc for me: https://github.com/bccyouragent/bcc
 
 Read skills/bcc/references/install.md and follow the steps.
+```
+
+**1.2 App herunterladen**
+
+<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Mit deinem Agenten installieren" /></a>
+
+Beim Öffnen fragt die Einrichtung drei Dinge: das Mikrofon, deine Sprache und ob deine Agenten Bescheid bekommen sollen. Sie endet mit einer echten Aufnahme, damit du den ganzen Ablauf einmal siehst.
+
+**1.3 Skill hinzufügen**
+
+```bash
+npx skills add bccyouragent/bcc
 ```
 
 ### 2. Ein Kürzel zum Aufnehmen

@@ -5,7 +5,7 @@
 **Quand la réunion se termine, votre agent sait déjà.**
 
 <p>
-  <a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Télécharger gratuitement" /></a>
+  <a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/Download-Apple%20Silicon-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Installer avec votre agent" /></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge" alt="MIT" /></a>
 </p>
 
@@ -50,26 +50,26 @@ Une app de barre des menus pour Mac qui enregistre une réunion, la transcrit su
 
 Choisissez ce qui vous convient.
 
-**1.1 Télécharger l’app**
-
-<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Télécharger gratuitement" /></a>
-
-À l’ouverture, la configuration pose trois questions : le micro, votre langue et s’il faut prévenir vos agents. Elle se termine par un vrai enregistrement, pour voir toute la boucle une fois.
-
-**1.2 Ajouter la skill**
-
-```bash
-npx skills add bccyouragent/bcc
-```
-
-**1.3 Ou laissez votre agent s’en occuper**
+**1.1 Ou laissez votre agent s’en occuper**
 
 Collez ceci dans Claude Code ou Codex :
 
 ```text
-Set up bcc for me: https://github.com/bccyouragent/bcc
+Install bcc for me: https://github.com/bccyouragent/bcc
 
 Read skills/bcc/references/install.md and follow the steps.
+```
+
+**1.2 Télécharger l’app**
+
+<a href="https://github.com/bccyouragent/bcc/releases/latest"><img src="https://img.shields.io/badge/⬇%20Apple%20Silicon-.dmg-131416?style=for-the-badge&logo=apple&logoColor=white" alt="Installer avec votre agent" /></a>
+
+À l’ouverture, la configuration pose trois questions : le micro, votre langue et s’il faut prévenir vos agents. Elle se termine par un vrai enregistrement, pour voir toute la boucle une fois.
+
+**1.3 Ajouter la skill**
+
+```bash
+npx skills add bccyouragent/bcc
 ```
 
 ### 2. Un raccourci pour enregistrer
