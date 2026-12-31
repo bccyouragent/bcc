@@ -84,7 +84,7 @@ bcc is the bcc line of an email, for the room. Your agent gets its own copy of w
 
 ## You record. Your agent does the rest.
 
-1. **You record.** One shortcut, ⌃⌥R by default. bcc writes down every word on your Mac, in 100 languages, and tells the voices apart.
+1. **You record.** One shortcut, ⌥R by default. bcc writes down every word on your Mac, in 100 languages, and tells the voices apart.
 2. **Your agent reads it.** A connected agent hears about the new transcript in its next message and reads it with what it already knows about your work.
 3. **It asks what it missed.** Who is Speaker 2? Is “plane engine” a product name? It asks once, at the end of its answer.
 4. **bcc remembers.** Your answer is saved as a voice, a note about that person or a dictionary word, in plain files on your Mac.
@@ -92,7 +92,7 @@ bcc is the bcc line of an email, for the room. Your agent gets its own copy of w
 
 ```mermaid
 flowchart LR
-    A["⌃⌥R<br/>record"] --> B["bcc<br/>on your Mac"]
+    A["⌥R<br/>record"] --> B["bcc<br/>on your Mac"]
     B --> C["Speakers<br/>separated, named"]
     C --> D["transcript.md<br/>in ~/Meetings"]
     D --> E["One line<br/>in your next message"]

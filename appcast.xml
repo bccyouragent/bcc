@@ -3,13 +3,13 @@
     <channel>
         <title>bcc</title>
         <item>
-            <title>0.1.1</title>
-            <pubDate>Fri, 01 Jan 2027 01:09:59 +0900</pubDate>
-            <sparkle:version>2</sparkle:version>
-            <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
+            <title>0.1.2</title>
+            <pubDate>Fri, 01 Jan 2027 02:24:25 +0900</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/bccyouragent/bcc/releases/download/v0.1.1/bcc.dmg" length="4642598" type="application/octet-stream" sparkle:edSignature="YzHVfu3NQolHk5pOsAu62Hhv4BhrvZXQXbYvCnr5d9A8hIdngCwy4zwpH8HpZToQw1l3xrktdYcN7WPTWx2FDA=="/>
+            <enclosure url="https://github.com/bccyouragent/bcc/releases/download/v0.1.2/bcc.dmg" length="4642627" type="application/octet-stream" sparkle:edSignature="xj4g94DCMROKFaPrmDkv6ySW5pIL4y38WRQQ1cFp5HKE1fGwREm42N46N7RW+UAi82VzvLp6KKVrTeCIHn2gDg=="/>
         </item>
     </channel>
 </rss>

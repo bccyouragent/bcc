@@ -84,7 +84,7 @@ bcc es la copia oculta de un correo, llevada a la sala. Tu agente recibe su prop
 
 ## Tú grabas. Tu agente hace el resto.
 
-1. **Tú grabas.** Un atajo, ⌃⌥R por defecto. bcc transcribe cada palabra en tu Mac, en 100 idiomas, y separa las voces.
+1. **Tú grabas.** Un atajo, ⌥R por defecto. bcc transcribe cada palabra en tu Mac, en 100 idiomas, y separa las voces.
 2. **Tu agente la lee.** Un agente conectado se entera de la nueva transcripción en su siguiente mensaje y la lee con lo que ya sabe de tu trabajo.
 3. **Pregunta lo que no entendió.** ¿Quién es el Hablante 2? ¿«plane engine» es el nombre de un producto? Pregunta una vez, al final de su respuesta.
 4. **bcc lo recuerda.** Tu respuesta se guarda como una voz, una nota sobre esa persona o una palabra del diccionario, en archivos normales de tu Mac.
@@ -92,7 +92,7 @@ bcc es la copia oculta de un correo, llevada a la sala. Tu agente recibe su prop
 
 ```mermaid
 flowchart LR
-    A["⌃⌥R<br/>grabar"] --> B["bcc<br/>en tu Mac"]
+    A["⌥R<br/>grabar"] --> B["bcc<br/>en tu Mac"]
     B --> C["Hablantes<br/>separados y con nombre"]
     C --> D["transcript.md<br/>en ~/Meetings"]
     D --> E["Una línea<br/>en tu siguiente mensaje"]

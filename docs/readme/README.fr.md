@@ -84,7 +84,7 @@ bcc, c’est la copie cachée d’un e-mail, appliquée à la salle de réunion.
 
 ## Vous enregistrez. Votre agent fait le reste.
 
-1. **Vous enregistrez.** Un raccourci, ⌃⌥R par défaut. bcc transcrit chaque mot sur votre Mac, dans 100 langues, et sépare les voix.
+1. **Vous enregistrez.** Un raccourci, ⌥R par défaut. bcc transcrit chaque mot sur votre Mac, dans 100 langues, et sépare les voix.
 2. **Votre agent la lit.** Un agent connecté apprend l’arrivée de la transcription dans son message suivant et la lit avec ce qu’il sait déjà de votre travail.
 3. **Il demande ce qui lui a échappé.** Qui est l’Intervenant 2 ? « plane engine » est-il un nom de produit ? Il demande une fois, à la fin de sa réponse.
 4. **bcc retient.** Votre réponse est enregistrée comme une voix, une note sur cette personne ou un mot du dictionnaire, dans de simples fichiers sur votre Mac.
@@ -92,7 +92,7 @@ bcc, c’est la copie cachée d’un e-mail, appliquée à la salle de réunion.
 
 ```mermaid
 flowchart LR
-    A["⌃⌥R<br/>enregistrer"] --> B["bcc<br/>sur votre Mac"]
+    A["⌥R<br/>enregistrer"] --> B["bcc<br/>sur votre Mac"]
     B --> C["Intervenants<br/>séparés et nommés"]
     C --> D["transcript.md<br/>dans ~/Meetings"]
     D --> E["Une ligne<br/>dans votre prochain message"]

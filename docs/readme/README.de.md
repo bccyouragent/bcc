@@ -84,7 +84,7 @@ bcc ist die Blindkopie einer E-Mail, nur für den Raum. Dein Agent bekommt seine
 
 ## Du nimmst auf. Dein Agent macht den Rest.
 
-1. **Du nimmst auf.** Ein Kurzbefehl, standardmäßig ⌃⌥R. bcc schreibt jedes Wort auf deinem Mac mit, in 100 Sprachen, und trennt die Stimmen.
+1. **Du nimmst auf.** Ein Kurzbefehl, standardmäßig ⌥R. bcc schreibt jedes Wort auf deinem Mac mit, in 100 Sprachen, und trennt die Stimmen.
 2. **Dein Agent liest es.** Ein verbundener Agent erfährt in seiner nächsten Nachricht vom neuen Transkript und liest es mit dem, was er über deine Arbeit schon weiß.
 3. **Er fragt, was ihm entgangen ist.** Wer ist Sprecher 2? Ist „plane engine“ ein Produktname? Er fragt einmal, am Ende seiner Antwort.
 4. **bcc merkt es sich.** Deine Antwort wird als Stimme, als Notiz zu dieser Person oder als Wörterbucheintrag gespeichert, in einfachen Dateien auf deinem Mac.
@@ -92,7 +92,7 @@ bcc ist die Blindkopie einer E-Mail, nur für den Raum. Dein Agent bekommt seine
 
 ```mermaid
 flowchart LR
-    A["⌃⌥R<br/>aufnehmen"] --> B["bcc<br/>auf deinem Mac"]
+    A["⌥R<br/>aufnehmen"] --> B["bcc<br/>auf deinem Mac"]
     B --> C["Sprecher<br/>getrennt und benannt"]
     C --> D["transcript.md<br/>in ~/Meetings"]
     D --> E["Eine Zeile<br/>in deiner nächsten Nachricht"]
