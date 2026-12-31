@@ -4,12 +4,12 @@
         <title>bcc</title>
         <item>
             <title>0.1.0</title>
-            <pubDate>Fri, 01 Jan 2027 00:22:03 +0900</pubDate>
+            <pubDate>Fri, 01 Jan 2027 00:41:19 +0900</pubDate>
             <sparkle:version>1</sparkle:version>
             <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/bccyouragent/bcc/releases/download/v0.1.0/bcc.dmg" length="4640411" type="application/octet-stream" sparkle:edSignature="+1JN6EIQcNpu+MgRkfR50ZU8y1WfdpfNE5VmUzLgfRr0G0QSOLGq0tsb7UBchRLW5jeOBKJ/ghhwjtj6gNGAAw=="/>
+            <enclosure url="https://github.com/bccyouragent/bcc/releases/download/v0.1.0/bcc.dmg" length="4642317" type="application/octet-stream" sparkle:edSignature="gd3sb6Nw/OSS4CjByj69aaGS18BT0TuMwy7VjnrQjexcRlFatOG0M2VGj73sSPkfrcE3mBmYsX9BrFPMSqs5BQ=="/>
         </item>
     </channel>
 </rss>

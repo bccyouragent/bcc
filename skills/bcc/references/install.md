@@ -9,9 +9,9 @@ Follow these steps for the user. Say what you are about to change before each st
    hdiutil attach /tmp/bcc.dmg -nobrowse -quiet -mountpoint /tmp/bcc-dmg
    cp -R /tmp/bcc-dmg/bcc.app /Applications/
    hdiutil detach /tmp/bcc-dmg -quiet && rm /tmp/bcc.dmg
-   codesign --verify --deep --strict -R='anchor apple generic and certificate leaf[subject.OU] = "KT2D79LRN9"' /Applications/bcc.app
+   codesign --verify --deep --strict -R='anchor apple generic and certificate leaf[subject.OU] = "KT2D79LRN9"' /Applications/bcc.app && spctl -a -vv /Applications/bcc.app
    ```
-   If the download fails, give the user https://github.com/bccyouragent/bcc/releases/latest and wait. The last line checks that the app is intact and signed by the bcc developer. If it fails, delete the copy, say so and stop.
+   If the download fails, give the user https://github.com/bccyouragent/bcc/releases/latest and wait. The last line checks that the app is intact, signed by the bcc developer and notarized by Apple. If it fails, delete the copy, say so and stop.
 3. Open it: `open -a /Applications/bcc.app`. Setup asks the user for the microphone and their language. You cannot grant the microphone for them. Tell them to finish setup in the bcc window and go on with the next steps meanwhile.
 4. Install this skill for the agents the user has:
    - `npx skills add bccyouragent/bcc`, or
