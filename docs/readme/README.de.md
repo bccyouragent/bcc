@@ -173,8 +173,8 @@ bcc people                      voices bcc recognizes, and what is noted about p
 bcc person "<name>" "<note>"    note who someone is (role, team, how to tell them apart)
 bcc connect|disconnect claude|codex
 bcc notify                      which agent sessions hear about a new transcript
-bcc notify all                  every session (the default)
-bcc notify add|remove <folder>  only sessions opened in the folders you add
+bcc notify [claude|codex] all   every session (the default)
+bcc notify [claude|codex] add|remove <folder>   only sessions opened in the folders you add
 ```
 
 ## Wo was liegt
