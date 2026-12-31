@@ -73,6 +73,7 @@ End your answer with the questions from your list, numbered, so the user can rep
 - Make each one answerable in a word or two, and show your guess:
   - `Speaker 2 talks about the migration and QA (12:40, 18:05). Is that Jihun?`
   - `"plane engine" at 12:40: I read it as a feature name. How is it written, and what is it?`
+- Ask only about what is worth remembering: a voice, a person's name, a product, project or company name, a term of the team. An everyday word heard wrong once (bcc wrote "fee" where "recording" was meant) is not worth a question: read it the way it was meant, say that you did, and move on.
 - Ask nothing when the list is empty, and do not ask again what the user declined to answer.
 
 ## 5. Save
@@ -87,6 +88,7 @@ When the user answers, save it at once. Their answer is the permission. Do not a
 | A name or term bcc should know, and what it means | `bcc word "<term> = <meaning>"` | bcc listens for it, and you get the meaning from `bcc words` |
 
 - Save only what the user said or confirmed. Never save your own guess: a wrong voice or a wrong word makes every later meeting wrong.
+- `"<wrong> -> <right>"` replaces the wrong text in every later transcript, so use it only when the wrong text is never what anyone means: a name or term bcc keeps misspelling. Never put an everyday word on the left side. It would be replaced where it was said on purpose.
 - Run `bcc words` or `bcc people` first if you are not sure it is already there.
 - After reading to the end, `bcc title <id> "<title>"` if the current title misses the main topic. Use a short noun phrase.
 
